@@ -1,0 +1,821 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Mô hình 3D Chung cư NOXH Lộc An</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE: bàn làm việc kiến trúc — chính xác, gọn, như bảng điều khiển BIM
+   IDEA: mô hình sa bàn trắng đặt trên bàn, có bảng điều khiển kiểu hồ sơ bản vẽ
+   PICTURE: canvas 3D toàn màn hình, các khối nhà K1–K4 trên mặt bằng tổng thể
+   COLOUR/TYPE: nền xám sa bàn, mặt dựng trắng ngà, khung kiến trúc be; Be Vietnam Pro
+   LAYOUT: canvas tràn màn hình, panel điều khiển trái, thẻ thông tin phải */
+:root{color-scheme:light dark;--bg:light-dark(#e9e7e2,#1b1d20);--panel:light-dark(rgba(255,255,255,.94),rgba(30,32,36,.94));--ink:light-dark(#1d2125,#e8e6e1);--mute:light-dark(#646b72,#9aa1a8);--line:light-dark(#d6d3cc,#3a3e44);--acc:#b5651d;--chip:light-dark(#f2f0ec,#2a2d32)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0;height:100%;overflow:hidden;background:var(--bg);color:var(--ink);font:14px/1.45 "Be Vietnam Pro",system-ui,sans-serif}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<style>
+#view{position:fixed;inset:0}
+#view canvas{display:block;width:100%;height:100%}
+#ui{position:fixed;left:12px;top:12px;bottom:12px;width:318px;background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:14px 14px 10px;overflow-y:auto;box-shadow:0 8px 30px rgba(0,0,0,.12);backdrop-filter:blur(6px);z-index:5}
+#ui h1{font-size:18px;line-height:1.2;margin:0 0 2px;font-weight:700}
+#ui .sub{color:var(--mute);font-size:12.5px;margin:0 0 10px}
+.grp{margin:12px 0 4px;font-weight:600;font-size:13px;display:flex;justify-content:space-between;align-items:center}
+.grp small{font-weight:400;color:var(--mute)}
+.btns{display:flex;flex-wrap:wrap;gap:5px}
+.b{appearance:none;border:1px solid var(--line);background:var(--chip);color:var(--ink);border-radius:7px;padding:7px 9px;font:500 13px/1 inherit;cursor:pointer;min-height:34px;display:inline-flex;align-items:center;gap:6px}
+.b:hover{border-color:var(--mute)}
+.b:focus-visible{outline:2px solid var(--acc);outline-offset:1px}
+.b.on{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.b .sw{width:11px;height:11px;border-radius:3px;display:inline-block;flex:none}
+.b .n{font-weight:400;opacity:.7;font-size:12px}
+.fl .b{min-width:42px;justify-content:center}
+.seg{display:flex;border:1px solid var(--line);border-radius:8px;overflow:hidden}
+.seg .b{border:0;border-radius:0;flex:1;justify-content:center}
+.tg{display:flex;align-items:center;gap:8px;font-size:13px;margin:4px 0;cursor:pointer}
+.tg input{width:16px;height:16px;accent-color:var(--acc)}
+#stats{width:100%;border-collapse:collapse;font-size:12.5px;margin-top:4px}
+#stats td{padding:3px 2px;border-bottom:1px solid var(--line)}
+#stats td:last-child{text-align:right;font-variant-numeric:tabular-nums}
+.note{font-size:11.5px;color:var(--mute);margin-top:10px}
+#card{position:fixed;right:12px;top:12px;width:340px;max-height:calc(100% - 24px);overflow:auto;background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:14px;box-shadow:0 8px 30px rgba(0,0,0,.14);z-index:5;display:none}
+#card h2{font-size:17px;margin:0 0 2px}
+#card .x{position:absolute;right:8px;top:8px}
+#card dl{display:grid;grid-template-columns:auto 1fr;gap:3px 12px;margin:8px 0;font-size:13px}
+#card dt{color:var(--mute)}#card dd{margin:0;text-align:right;font-variant-numeric:tabular-nums}
+#plan{width:100%;height:auto;display:block;margin-top:6px;border:1px solid var(--line);border-radius:8px;background:light-dark(#fff,#24272b)}
+#labels{position:fixed;inset:0;pointer-events:none;z-index:3;overflow:hidden}
+.lb{position:absolute;transform:translate(-50%,-50%);font-size:10.5px;line-height:1.15;background:rgba(255,255,255,.92);color:#1d3c5c;border-radius:4px;padding:2px 4px;white-space:nowrap;text-align:center;border:1px solid rgba(0,0,0,.12)}
+.lb.rm{font-size:9.5px;background:rgba(255,255,255,.7);border:0;color:#2b4f72;padding:1px 3px}
+.lb.bd{font-size:15px;font-weight:700;background:#1d2125;color:#fff;padding:4px 9px;border:0}
+.lb.bd small{display:block;font-weight:400;font-size:10.5px;opacity:.8}
+#load{position:fixed;inset:0;display:grid;place-items:center;font-size:15px;color:var(--mute);z-index:9}
+#help{position:fixed;left:342px;bottom:12px;font-size:12px;color:var(--mute);background:var(--panel);padding:6px 10px;border-radius:8px;border:1px solid var(--line);z-index:4}
+#tog{display:none}
+@media(max-width:760px){
+ #ui{top:auto;left:0;right:0;bottom:0;width:auto;height:46%;border-radius:12px 12px 0 0}
+ #card{left:8px;right:8px;width:auto;top:8px;max-height:50%}
+ #help{display:none}
+}
+</style>
+<div id="view"></div>
+<div id="labels"></div>
+<div id="load">Đang dựng mô hình 3D…</div>
+
+<aside id="ui">
+ <h1>Chung cư NOXH Lộc An</h1>
+ <p class="sub">Mô hình 3D 4 khối K1–K4 · 9 tầng + hầm + tum · dựng theo hồ sơ TKCS</p>
+
+ <div class="grp">Khối nhà</div>
+ <div class="btns" id="bBld"></div>
+
+ <div class="grp">Mở tầng <small id="flInfo">Toàn bộ công trình</small></div>
+ <div class="btns fl" id="bFl"></div>
+ <div class="grp" style="margin-top:8px">Cách mở tầng</div>
+ <div class="seg" id="bMode">
+  <button class="b on" data-m="cut">Cắt đến tầng</button>
+  <button class="b" data-m="only">Chỉ tầng đó</button>
+  <button class="b" data-m="explode">Tách tầng</button>
+ </div>
+
+ <div class="grp">Loại căn hộ / chức năng <small><a href="#" id="clrT" style="color:inherit">bỏ chọn</a></small></div>
+ <div class="btns" id="bTy"></div>
+
+ <div class="grp">Hiển thị</div>
+ <label class="tg"><input type="checkbox" id="oFac" checked> Mặt dựng, khung, lô gia</label>
+ <div class="grp" style="margin-top:6px">Công năng căn hộ <small>khi mở tầng</small></div>
+ <div class="btns" id="bFn">
+  <button class="b on" data-o="int">Tường ngăn</button>
+  <button class="b on" data-o="rc">Màu công năng phòng</button>
+  <button class="b on" data-o="fu">Đồ đạc nội thất</button>
+  <button class="b on" data-o="rl">Tên phòng</button>
+ </div>
+ <label class="tg"><input type="checkbox" id="oLbl" checked> Nhãn mã căn</label>
+ <label class="tg"><input type="checkbox" id="oSite" checked> Cảnh quan, đường nội bộ</label>
+
+ <div class="grp">Thống kê <small id="stScope">toàn khu</small></div>
+ <table id="stats"></table>
+ <p class="note">Lưới trục, bước cột, cao độ tầng, vị trí và mã từng căn lấy theo các bản vẽ KT-A-101…601, KT-B-101…601, TT-02. Bố trí phòng bên trong căn là sơ đồ minh hoạ theo diện tích và bước cột, không thay bản vẽ chi tiết. Bấm vào một căn để xem thông tin.</p>
+</aside>
+
+<div id="card"><button class="b x" id="cX" aria-label="Đóng">✕</button><div id="cBody"></div></div>
+<div id="help">Kéo chuột trái: xoay · chuột phải: dời · cuộn: thu phóng · bấm vào căn: xem chi tiết</div>
+
+<script>
+function showErr(m){var d=document.getElementById('load');if(!d){d=document.createElement('div');d.id='load';document.body.appendChild(d)}d.style.cssText='position:fixed;inset:0;display:grid;place-items:center;z-index:9;padding:20px;text-align:center;color:#b00020;font-size:14px;background:rgba(255,255,255,.85)';d.textContent='Lỗi khi dựng mô hình: '+m}
+addEventListener('error',function(e){showErr((e.message||'không tải được thư viện 3D')+(e.lineno?' (dòng '+e.lineno+')':''))},true);
+addEventListener('unhandledrejection',function(e){showErr(String(e.reason))});
+setTimeout(function(){var d=document.getElementById('load');if(d&&/Đang dựng/.test(d.textContent))d.textContent='Đang tải thư viện 3D… (nếu lâu, kiểm tra kết nối tới cdn.jsdelivr.net)'},8000);
+</script>
+<script type="module">
+import * as THREE from 'https://cdn.jsdelivr.net/npm/three@0.160.0/+esm';
+import {OrbitControls} from 'https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/controls/OrbitControls.js/+esm';
+
+/* ================= DỮ LIỆU KIẾN TRÚC ================= */
+const TYPES={
+ A1:{n:'Căn 2 PN (A1)',c:'#e07a5f',a:51.6,pn:'2 phòng ngủ'},
+ A2:{n:'Căn 2 PN (A2)',c:'#f2a541',a:51.6,pn:'2 phòng ngủ'},
+ A3:{n:'Căn 2 PN (A3)',c:'#3d9970',a:52.1,pn:'2 phòng ngủ'},
+ A4:{n:'Căn 2 PN+ (A4)',c:'#8e5ea2',a:58.2,pn:'2 phòng ngủ + đa năng'},
+ B:{n:'Căn 1 PN+ (B)',c:'#2f80ed',a:41,pn:'1 phòng ngủ + đa năng'},
+ ST:{n:'Studio (ST)',c:'#e84393',a:32.9,pn:'Studio'},
+ SH:{n:'Căn hộ 2 tầng (SH)',c:'#c0392b',a:76.3,pn:'Shophouse 2 tầng (T1 37,9 + T2 38,4 m²)'},
+ SHOP:{n:'Thương mại (Shop)',c:'#c9a227',a:null,pn:'Ki-ốt thương mại 2 tầng'},
+ CC:{n:'Công cộng',c:'#20a39e',a:null,pn:'Nhà trẻ / SH cộng đồng / sảnh'},
+ KT:{n:'Kỹ thuật',c:'#8d949b',a:null},STAIR:{n:'Thang bộ',c:'#6b7178',a:null},LIFT:{n:'Thang máy',c:'#4f555b',a:null},
+ HL:{n:'Hành lang',c:'#d9d6cf',a:null},VOID:{n:'Lô gia hành lang',c:'#cfe3e8',a:null},HAM:{n:'Hầm để xe',c:'#a9b0b6',a:null},NUOC:{n:'Bể nước',c:'#5dade2',a:null}
+};
+const FILTER=['A1','A2','A3','A4','B','ST','SH','SHOP','CC'];
+const APT=new Set(['A1','A2','A3','A4','B','ST']);
+const LV=['B1','1','2','3','4','5','6','7','8','9','R'];
+const LVN={B1:'Hầm',R:'Tum + mái'};
+const base=k=>k==='B1'?-3.3:k==='1'?0:k==='2'?3.4:k==='R'?29.2:6.6+(+k-3)*3.2;
+const hgt=k=>k==='B1'?3.3:k==='1'?3.4:k==='R'?5:k==='9'?3.4:3.2;
+
+// Mẫu A: lưới trục X1..X26 (m)
+const XA=[0,7,12.5,18,22.5,24.9,32.15,39.05,45.95,52.85,58.35,63.85,69.35,72.35,77.85,83.35,88.85,95.75,102.65,109.55,116.8,119.2,123.7,129.2,134.7,141.7];
+// Mẫu B: lưới trục X1..X14
+const XB=[0,7,12.5,18,23.5,28,30.4,37.65,43.15,50.05,56.95,63.85,70.75,77.75];
+// hàng: [z0,z1,zc(phía hành lang)]
+const RA={T:[0,8,8],M:[9.6,17.6,9.6],W1:[9.6,17.6,17.6],W2:[19.2,27.2,19.2]};
+const RB={W1:[0,8,8],W2:[9.6,17.6,9.6],B1:[9.6,17.6,17.6],B2:[19.2,27.2,19.2]};
+
+function it(id,type,x0,x1,z0,z1,zc,extra){return Object.assign({id,type,x0,x1,z0,z1,zc:zc??null},extra||{})}
+
+function modelA(){
+ const L=141.7,X=i=>XA[i-1];
+ const half=[];// [lvl, item, rightName]
+ const row=(r,i0,i1)=>{const R=RA[r];return [typeof i0==='number'&&i0<30?X(i0):i0,typeof i1==='number'&&i1<30?X(i1):i1,R[0],R[1],R[2]]};
+ const U=[['22','A3',6,7,'T'],['21','A3',7,8,'T'],['20','A3',8,9,'T'],['19','A3',9,10,'T'],['18','B',10,11,'T'],['17','B',11,12,'T'],['16','B',12,13,'T'],
+  ['10','A3',7,8,'M'],['11','A3',8,9,'M'],['12','A3',9,10,'M'],['13','B',10,11,'M'],['14','B',11,12,'M'],['15','B',12,13,'M'],
+  ['04','A1',1,2,'W1'],['03','B',2,3,'W1'],['02','B',3,4,'W1'],['01','ST',4,5,'W1'],
+  ['05','A1',1,2,'W2'],['06','B',2,3,'W2'],['07','B',3,4,'W2'],['08','A3',4,6,'W2'],['09','A4',6,7,'W2']];
+ const core=(lobby)=>[it('Thang bộ ST1','STAIR',22.5,25.9,9.6,17.6),it('Thang máy','LIFT',25.9,28.4,9.6,14.6),it('Phòng rác / KT','KT',25.9,28.4,14.6,17.6),it(lobby,lobby==='Sảnh chính'?'CC':'HL',28.4,32.15,9.6,17.6)];
+ const levels={};
+ const mir=(o,nm,ty)=>Object.assign({},o,{x0:+(L-o.x1).toFixed(3),x1:+(L-o.x0).toFixed(3),id:nm??o.id,type:ty??o.type,half:'R'});
+ const both=(arr)=>{const out=[];for(const [o,rn,rt] of arr){o.half='L';out.push(o);out.push(mir(o,rn,rt))}return out};
+ for(const k of LV){
+  let A=[];
+  if(+k>=3){
+   for(const [n,t,i0,i1,r] of U){const [x0,x1,z0,z1,zc]=row(r,i0,i1);A.push([it(n,t,x0,x1,z0,z1,zc,{num:n}),null,null])}
+   for(const c of core('Sảnh thang')) A.push([c]);
+   A.push([it('Hành lang','HL',0,32.15,17.6,19.2)]);A.push([it('Hành lang','HL',24.9,70.85,8,9.6)]);
+   A.push([it('Thang bộ ST2','STAIR',69.35,70.85,9.6,17.6)]);A.push([it('Lô gia hành lang','VOID',69.35,70.85,0,8)]);
+  } else if(k==='1'||k==='2'){
+   const up=k==='2'?' (tầng 2)':'';
+   const S=(nm,i0,i1,r,rn,rt,t)=>{const [x0,x1,z0,z1,zc]=row(r,i0,i1);A.push([it(nm,t||'SHOP',x0,x1,z0,z1,zc),rn,rt])};
+   S('Shop A-13'+up,1,2,'W1','Shop A-01'+up);S('Shop A-12'+up,2,3,'W1','Shop A-02'+up);S('Shop A-11'+up,3,4,'W1','Shop A-03'+up);
+   if(k==='1')S('Phòng máy phát điện',4,5,'W1','Phòng kỹ thuật điện','KT','KT');else S('SH cộng đồng (6 người)',4,5,'W1','SH cộng đồng','CC','CC');
+   S('Shop A-14'+up,1,2,'W2','Shop A-32'+up);S('Shop A-15'+up,2,3,'W2','Shop A-31'+up);S('Shop A-16'+up,3,4,'W2','Shop A-30'+up);S('Shop A-17'+up,4,6,'W2','Shop A-29'+up);
+   S(k==='1'?'Nhà trẻ (10 người)':'Nhóm trẻ (30 người)',6,7,'T','Shop A-04'+up,'SHOP','CC');
+   S('Shop A-10'+up,7,8,'T','Shop A-05'+up);S('Shop A-09'+up,8,9,'T','Shop A-06'+up);S('Shop A-08'+up,9,10,'T','Shop A-07'+up);
+   S('CH-SH A2.1.06'+up,10,11,'T','CH-SH A2.1.01'+up,'SH','SH');S('CH-SH A2.1.05'+up,11,12,'T','CH-SH A2.1.02'+up,'SH','SH');S('CH-SH A2.1.04'+up,12,13,'T','CH-SH A2.1.03'+up,'SH','SH');
+   if(k==='1')S('Dốc xuống hầm i=16,2%',7,8,'M','Shop A-28','SHOP','KT');else S('Nhóm trẻ (40 người)',7,8,'M','Shop A-28 (tầng 2)','SHOP','CC');
+   S('Shop A-18'+up,8,9,'M','Shop A-27'+up);S('Shop A-19'+up,9,10,'M','Shop A-26'+up);S('Shop A-20'+up,10,11,'M','Shop A-25'+up);S('Shop A-21'+up,11,12,'M','Shop A-24'+up);S('Shop A-22'+up,12,13,'M','Shop A-23'+up);
+   for(const c of core('Sảnh thang')) A.push([c]);
+   if(k==='1'){A.push([it('Phòng rác','KT',0,7,17.6,19.2)]);A.push([it('Hành lang','HL',7,24.9,17.6,19.2)]);A.push([it('Sảnh chính','CC',24.9,32.15,17.6,27.2)])}
+   else{A.push([it('Hành lang','HL',0,24.9,17.6,19.2)]);A.push([it('Hành lang','HL',24.9,32.15,17.6,19.2)]);A.push([it('SH cộng đồng (10 người)','CC',24.9,32.15,19.2,27.2,19.2),'SH cộng đồng (40 người)','CC'])}
+   A.push([it('Hành lang','HL',24.9,70.85,8,9.6)]);A.push([it('Thang bộ ST2','STAIR',69.35,70.85,9.6,17.6)]);A.push([it('Sảnh phụ','HL',69.35,70.85,0,8)]);
+  } else if(k==='B1'){
+   A.push([it('Hầm để xe','HAM',24.9,70.85,0,17.6)]);A.push([it('Hầm để xe','HAM',0,24.9,9.6,27.2)]);A.push([it('Hầm để xe','HAM',24.9,32.15,17.6,27.2)]);
+   A.push([it('Phòng điện','KT',32.15,39.05,0,6,null,{yo:.06}),'Phòng quạt']);A.push([it('Bể nước ngầm','NUOC',45.95,58.35,0,7,null,{yo:.06}),'Phòng bơm','KT']);A.push([it('Bể tự hoại','KT',0,12.5,21,27.2,null,{yo:.06})]);
+   A.push([it('Thang bộ ST1','STAIR',22.5,25.9,9.6,17.6,null,{yo:.06})]);A.push([it('Thang máy','LIFT',25.9,28.4,9.6,14.6,null,{yo:.06})]);
+  }
+  if(A.length) levels[k]=both(A);
+ }
+ const F=[{ax:'x',c:0,n:-1,a:24.9,b:116.8,fr:[[24.9,35.55],[42.55,49.35],[54.95,61.75],[106.15,116.8],[92.35,99.15],[79.95,86.75]]},
+  {ax:'z',c:24.9,n:-1,a:0,b:9.6,fr:[]},
+  {ax:'x',c:9.6,n:-1,a:0,b:24.9,fr:[[0,10.4],[14.6,21.4]]},
+  {ax:'z',c:0,n:-1,a:9.6,b:27.2,fr:[[9.6,17.6],[19.2,27.2]]},
+  {ax:'x',c:27.2,n:1,a:0,b:32.15,fr:[[0,10.4],[14.6,21.4],[22.9,32.15]]},
+  {ax:'z',c:32.15,n:1,a:17.6,b:27.2,fr:[]},
+  {ax:'x',c:17.6,n:1,a:32.15,b:109.55,fr:[[35.65,42.45],[49.45,56.25],[60.45,67.25],[99.25,106.05],[85.45,92.25],[74.45,81.25]]},
+  {ax:'z',c:109.55,n:-1,a:17.6,b:27.2,fr:[]},
+  {ax:'x',c:27.2,n:1,a:109.55,b:141.7,fr:[[131.3,141.7],[120.3,127.1],[109.55,118.8]]},
+  {ax:'z',c:141.7,n:1,a:9.6,b:27.2,fr:[[9.6,17.6],[19.2,27.2]]},
+  {ax:'x',c:9.6,n:-1,a:116.8,b:141.7,fr:[[131.3,141.7],[120.3,127.1]]},
+  {ax:'z',c:116.8,n:1,a:0,b:9.6,fr:[]}];
+ return {L,W:27.2,levels,faces:F,foot:[[24.9,116.8,0,17.6],[0,32.15,9.6,27.2],[109.55,141.7,9.6,27.2]],tum:[[22.3,32.15,9.6,17.6],[109.55,119.4,9.6,17.6]],
+  code:(o,k)=>APT.has(o.type)?`${o.half==='L'?'A2':'A1'}.${k}.${o.num}`:o.id, kind:'A'};
+}
+
+function modelB(){
+ const X=i=>XB[i-1];
+ const levels={};
+ const R=(r,x0,x1)=>{const q=RB[r];return [x0,x1,q[0],q[1],q[2]]};
+ const U=[['13','A2',1,2,'W1'],['14','B',2,3,'W1'],['15','B',3,4,'W1'],['16','B',4,5,'W1'],['17','A3',5,7,'W1'],['18','A4',7,8,'W1'],
+  ['12','A2',1,2,'W2'],['11','B',2,3,'W2'],['10','B',3,4,'W2'],['09','B',4,5,'W2'],['08','ST',5,6,'W2'],
+  ['19','B',8,9,'B1'],['20','A3',9,10,'B1'],['21','A3',10,11,'B1'],['22','B',56.95,62.35,'B1'],['23','B',65.35,70.75,'B1'],['24','A1',13,14,'B1'],
+  ['07','A4',7,8,'B2'],['06','B',8,9,'B2'],['05','A3',9,10,'B2'],['04','A3',10,11,'B2'],['03','A3',11,12,'B2'],['02','A3',12,13,'B2'],['01','A1',13,14,'B2']];
+ const xv=v=>typeof v==='number'&&v<20?X(v):v;
+ const core=l=>[it('Thang bộ ST1','STAIR',28,30.9,9.6,17.6),it('Thang máy','LIFT',30.9,33.4,9.6,14.6),it('Phòng rác / KT','KT',30.9,33.4,14.6,17.6),it(l,'HL',33.4,37.65,9.6,17.6)];
+ for(const k of LV){
+  const A=[];
+  if(+k>=3){
+   for(const [n,t,i0,i1,r] of U){const [x0,x1,z0,z1,zc]=R(r,xv(i0),xv(i1));A.push(it(n,t,x0,x1,z0,z1,zc,{num:n}))}
+   A.push(...core('Sảnh thang'));A.push(it('Hành lang','HL',0,28,8,9.6),it('Hành lang','HL',28,37.65,8,9.6),it('Hành lang','HL',30.4,77.75,17.6,19.2),it('Thang bộ ST2','STAIR',62.35,65.35,9.6,17.6));
+  } else if(k==='1'||k==='2'){
+   const up=k==='2'?' (tầng 2)':'';
+   const S=(nm,i0,i1,r,t)=>{const [x0,x1,z0,z1,zc]=R(r,xv(i0),xv(i1));A.push(it(nm,t||'SHOP',x0,x1,z0,z1,zc))};
+   S('Shop B-09'+up,1,2,'W1');S('Shop B-10'+up,2,3,'W1');S('Shop B-11'+up,3,4,'W1');S('Shop B-12'+up,4,5,'W1');S('Shop B-13'+up,5,7,'W1');
+   S(k==='1'?'Sảnh chính (27 người)':'SH cộng đồng',7,8,'W1','CC');
+   S('Shop B-08'+up,1,2,'W2');S('Shop B-07'+up,2,3,'W2');S('CH-SH B.1.01'+up,3,4,'W2','SH');S('Shop B-06'+up,4,5,'W2');
+   S(k==='1'?'Phòng máy phát điện':'SH cộng đồng',5,6,'W2',k==='1'?'KT':'CC');
+   S(k==='1'?'Dốc xuống hầm i=18%':'Nhóm trẻ',8,9,'B1',k==='1'?'KT':'CC');
+   S('Shop B-14'+up,9,10,'B1');S('Shop B-15'+up,10,11,'B1');S('Shop B-16'+up,56.95,62.35,'B1');S('Shop B-17'+up,65.35,70.75,'B1');S('Shop B-18'+up,13,14,'B1');
+   S(k==='1'?'Nhóm trẻ (26 người)':'Nhóm trẻ',7,8,'B2','CC');S('SH cộng đồng (10 người)',8,9,'B2','CC');
+   S('Shop B-05'+up,9,10,'B2');S('Shop B-04'+up,10,11,'B2');S('Shop B-03'+up,11,12,'B2');S('Shop B-02'+up,12,13,'B2');S('Shop B-01'+up,13,14,'B2');
+   A.push(...core('Sảnh thang'));
+   A.push(it(k==='1'?'Phòng rác':'Hành lang',k==='1'?'KT':'HL',0,7,8,9.6),it('Hành lang','HL',7,37.65,8,9.6),it('Hành lang','HL',30.4,77.75,17.6,19.2),it('Thang bộ ST2','STAIR',62.35,65.35,9.6,17.6));
+  } else if(k==='B1'){
+   A.push(it('Hầm để xe','HAM',0,37.65,0,17.6),it('Hầm để xe','HAM',37.65,77.75,9.6,27.2),it('Hầm để xe','HAM',30.4,37.65,17.6,27.2));
+   A.push(it('Bể nước sinh hoạt','NUOC',43.15,50.05,9.6,13.2,null,{yo:.06}),it('Bể nước PCCC','NUOC',50.05,58,9.6,17.6,null,{yo:.06}),it('Phòng bơm PCCC + SH','KT',43.15,50.05,13.2,17.6,null,{yo:.06}),it('Phòng điện','KT',58,62.35,13,17.6,null,{yo:.06}),it('Thang bộ ST1','STAIR',28,30.9,9.6,17.6,null,{yo:.06}),it('Thang máy','LIFT',30.9,33.4,9.6,14.6,null,{yo:.06}));
+  }
+  if(A.length) levels[k]=A;
+ }
+ const F=[{ax:'x',c:0,n:-1,a:0,b:37.65,fr:[[0,10.4],[14.6,21.4],[27.5,37.65]]},
+  {ax:'z',c:37.65,n:1,a:0,b:9.6,fr:[]},
+  {ax:'x',c:9.6,n:-1,a:37.65,b:77.75,fr:[[46.65,53.45],[67.35,77.75]]},
+  {ax:'z',c:77.75,n:1,a:9.6,b:27.2,fr:[[9.6,17.6],[19.2,27.2]]},
+  {ax:'x',c:27.2,n:1,a:30.4,b:77.75,fr:[[30.4,40.9],[46.65,53.45],[60.45,67.25],[71,77.75]]},
+  {ax:'z',c:30.4,n:-1,a:17.6,b:27.2,fr:[]},
+  {ax:'x',c:17.6,n:1,a:0,b:30.4,fr:[[0,10.4],[14.6,21.4]]},
+  {ax:'z',c:0,n:-1,a:0,b:17.6,fr:[[0,8],[9.6,17.6]]}];
+ return {L:77.75,W:27.2,levels,faces:F,foot:[[0,37.65,0,17.6],[37.65,77.75,9.6,27.2],[30.4,37.65,17.6,27.2]],tum:[[28.5,37.65,9.6,17.6]],
+  code:(o,k)=>APT.has(o.type)?`B.${k}.${o.num}`:o.id, kind:'B'};
+}
+
+// Vị trí trên mặt bằng tổng thể TT-02 (px bản vẽ /3,61 = m)
+const S=3.61,CX=700/S,CZ=460/S;
+const BLD=[
+ {name:'K1',mk:modelA,ox:1140/S,oz:690/S,rot:Math.PI/2,info:'Mẫu A · 9 tầng · 314 căn hộ · Giai đoạn 4'},
+ {name:'K2',mk:modelA,ox:1065/S,oz:235/S,rot:-Math.PI/2,info:'Mẫu A · 9 tầng · 314 căn hộ · Giai đoạn 3'},
+ {name:'K3',mk:modelA,ox:248/S,oz:190/S,rot:0,info:'Mẫu A · 9 tầng · 314 căn hộ · Giai đoạn 2'},
+ {name:'K4',mk:modelB,ox:405/S,oz:622/S,rot:0,info:'Mẫu B · 9 tầng · 169 căn hộ · Giai đoạn 1'}];
+
+/* ================= DỰNG HÌNH ================= */
+class GB{constructor(){this.p=[];this.nm=[];this.uv=[];this.ix=[];this.c=0}
+ box(x0,x1,y0,y1,z0,z1){if(x1<x0)[x0,x1]=[x1,x0];if(y1<y0)[y0,y1]=[y1,y0];if(z1<z0)[z0,z1]=[z1,z0];
+  if(x1-x0<1e-3||y1-y0<1e-3||z1-z0<1e-3)return;
+  const f=(a,b,c,d,n,uvf)=>{for(const v of [a,b,c,d]){this.p.push(...v);this.nm.push(...n);this.uv.push(...uvf(v))}const i=this.c;this.ix.push(i,i+1,i+2,i,i+2,i+3);this.c+=4};
+  const zy=v=>[v[2],v[1]],xy=v=>[v[0],v[1]],xz=v=>[v[0],v[2]];
+  f([x1,y0,z1],[x1,y0,z0],[x1,y1,z0],[x1,y1,z1],[1,0,0],zy);
+  f([x0,y0,z0],[x0,y0,z1],[x0,y1,z1],[x0,y1,z0],[-1,0,0],zy);
+  f([x0,y1,z1],[x1,y1,z1],[x1,y1,z0],[x0,y1,z0],[0,1,0],xz);
+  f([x0,y0,z0],[x1,y0,z0],[x1,y0,z1],[x0,y0,z1],[0,-1,0],xz);
+  f([x0,y0,z1],[x1,y0,z1],[x1,y1,z1],[x0,y1,z1],[0,0,1],xy);
+  f([x1,y0,z0],[x0,y0,z0],[x0,y1,z0],[x1,y1,z0],[0,0,-1],xy);}
+ geo(){if(!this.c)return null;const g=new THREE.BufferGeometry();g.setAttribute('position',new THREE.Float32BufferAttribute(this.p,3));g.setAttribute('normal',new THREE.Float32BufferAttribute(this.nm,3));g.setAttribute('uv',new THREE.Float32BufferAttribute(this.uv,2));g.setIndex(this.c>65000?new THREE.Uint32BufferAttribute(this.ix,1):new THREE.Uint16BufferAttribute(this.ix,1));return g}}
+
+function tex(draw,rx,ry){const c=document.createElement('canvas');c.width=c.height=64;const g=c.getContext('2d');draw(g);const t=new THREE.CanvasTexture(c);t.wrapS=t.wrapT=THREE.RepeatWrapping;t.repeat.set(rx,ry);t.colorSpace=THREE.SRGBColorSpace;t.anisotropy=4;return t}
+const barT=tex(g=>{g.fillStyle='#fff';g.fillRect(24,0,16,64);g.fillRect(0,0,64,6)},8,1);
+const louT=tex(g=>{g.fillStyle='#2f64a0';g.fillRect(0,0,64,64);g.fillStyle='#a9c6e4';for(let y=0;y<64;y+=16)g.fillRect(0,y,64,9)},1,5);
+const stoT=tex(g=>{g.fillStyle='#dfe4ea';g.fillRect(0,0,64,64);for(let i=0;i<400;i++){const v=200+Math.random()*45|0;g.fillStyle=`rgb(${v-8},${v-3},${v+6})`;g.fillRect(Math.random()*64,Math.random()*64,2,2)}},0.6,0.6);
+
+// Bảng màu công trình: trắng – xanh dương
+const M={
+ wall:new THREE.MeshStandardMaterial({color:'#f8f9fb',roughness:.85}),
+ frame:new THREE.MeshStandardMaterial({color:'#2a67b0',roughness:.6}),
+ glass:new THREE.MeshStandardMaterial({color:'#7fa9d1',roughness:.12,metalness:.35}),
+ dglass:new THREE.MeshStandardMaterial({color:'#1f4a75',roughness:.1,metalness:.4}),
+ rail:new THREE.MeshStandardMaterial({color:'#1d3c5c',map:barT,alphaTest:.5,side:THREE.DoubleSide,roughness:.6}),
+ stone:new THREE.MeshStandardMaterial({color:'#ffffff',map:stoT,roughness:.8}),
+ louver:new THREE.MeshStandardMaterial({map:louT,roughness:.7,side:THREE.DoubleSide}),
+ dark:new THREE.MeshStandardMaterial({color:'#24507f',roughness:.6}),
+ slab:new THREE.MeshStandardMaterial({color:'#e2e6eb',roughness:.95}),
+ roof:new THREE.MeshStandardMaterial({color:'#b8c4cf',roughness:.95}),
+ conc:new THREE.MeshStandardMaterial({color:'#c6ccd3',roughness:.95}),
+ iwall:new THREE.MeshStandardMaterial({color:'#ffffff',roughness:.9}),
+};
+// vật liệu nội thất & màu công năng phòng
+const RCAT={pn:'#cfe0f6',kh:'#fff1d6',bep:'#f7dcc0',wc:'#cdeef0',lg:'#e2e8ef',dn:'#e6dbf3',sanh:'#f1efe9',th:'#d6d9de',kd:'#f6ebcd'};
+const catOf=n=>{n=n.replace(/^_/,'');return /^PN/.test(n)?'pn':/Khách/.test(n)?'kh':/Bếp/.test(n)?'bep':/WC|Giặt/.test(n)?'wc':/Lô gia/.test(n)?'lg':/Đa năng/.test(n)?'dn':/Thang/.test(n)?'th':/Kinh doanh|Kho/.test(n)?'kd':/Phòng chính/.test(n)?'kh':'sanh'};
+const RM={};for(const k in RCAT)RM[k]=new THREE.MeshStandardMaterial({color:RCAT[k],roughness:.9});
+const FM={wood:new THREE.MeshStandardMaterial({color:'#b88a5a',roughness:.7}),fab:new THREE.MeshStandardMaterial({color:'#6f93c4',roughness:.95}),white:new THREE.MeshStandardMaterial({color:'#f4f6f8',roughness:.4}),metal:new THREE.MeshStandardMaterial({color:'#9aa6b2',roughness:.4,metalness:.4}),dark:new THREE.MeshStandardMaterial({color:'#3d4650',roughness:.6}),bed:new THREE.MeshStandardMaterial({color:'#e9eef5',roughness:.9})};
+const FACADE_MATS=['wall','frame','glass','dglass','rail','stone','louver','dark','roof','conc','slab'];
+for(const k of FACADE_MATS){M[k].userData.op=M[k].opacity}
+
+function makeFace(face){
+ // trả về hàm hộp trong toạ độ mặt: u dọc mặt, v cao độ, d ra ngoài
+ return (g,u0,u1,v0,v1,d0,d1)=>{
+  const n=face.n,c=face.c;const e0=c+n*d0,e1=c+n*d1;
+  if(face.ax==='x')g.box(u0,u1,v0,v1,e0,e1);else g.box(e0,e1,v0,v1,u0,u1);
+ };
+}
+function wallOpen(B,g,a,b,y0,y1,ops,d0=-.2,d1=0,gm='glass'){
+ ops=ops.filter(o=>o.u1>o.u0).sort((p,q)=>p.u0-q.u0);let cur=a;
+ for(const o of ops){if(o.u0>cur)B(g.wall,cur,o.u0,y0,y1,d0,d1);B(g.wall,o.u0,o.u1,y0,o.v0,d0,d1);B(g.wall,o.u0,o.u1,o.v1,y1,d0,d1);
+  if(!o.open){B(g[gm],o.u0,o.u1,o.v0,o.v1,d0+.06,d0+.1);
+  if(o.u1-o.u0>1.3)B(g.dark,(o.u0+o.u1)/2-.03,(o.u0+o.u1)/2+.03,o.v0,o.v1,d0+.05,d0+.12);
+  B(g.dark,o.u0,o.u1,o.v0-.04,o.v0,d0,d1+.06)}cur=o.u1}
+ if(b>cur)B(g.wall,cur,b,y0,y1,d0,d1);
+}
+
+function segmentsOf(face,items){
+ const segs=[];const eps=.02;
+ for(const o of items){
+  let a,b,hit=false,front;
+  if(face.ax==='x'){hit=face.n<0?Math.abs(o.z0-face.c)<eps:Math.abs(o.z1-face.c)<eps;a=Math.max(face.a,o.x0);b=Math.min(face.b,o.x1);front=true}
+  else{hit=face.n<0?Math.abs(o.x0-face.c)<eps:Math.abs(o.x1-face.c)<eps;a=Math.max(face.a,o.z0);b=Math.min(face.b,o.z1);front=false}
+  if(hit&&b-a>.05)segs.push({a,b,o,front});
+ }
+ segs.sort((p,q)=>p.a-q.a);
+ const out=[];let cur=face.a;
+ for(const s of segs){if(s.a<cur){s.a=cur;if(s.b<=s.a)continue}if(s.a>cur+.05)out.push({a:cur,b:s.a,o:null});out.push(s);cur=s.b}
+ if(face.b>cur+.05)out.push({a:cur,b:face.b,o:null});
+ return out;
+}
+
+function buildFacadeLevel(model,k,items){
+ const g={};for(const m of FACADE_MATS)g[m]=new GB();
+ const y0=base(k),y1=y0+hgt(k),lvn=+k;
+ for(const face of model.faces){
+  const B=(gb,u0,u1,v0,v1,d0,d1)=>makeFace(face)(gb,u0,u1,v0,v1,d0,d1);
+  const inFr=(a,b)=>face.fr.some(([fa,fb])=>(a+b)/2>fa&&(a+b)/2<fb);
+  if(k==='R'){
+   B(g.wall,face.a,face.b,y0,y0+1.4,-.2,0);B(g.dark,face.a,face.b,y0+1.4,y0+1.5,-.25,.05);
+   for(const [fa,fb] of face.fr){B(g.frame,fa,fb,y0,y0+2.4,-.2,.6);B(g.frame,fa,fb,y0+2.4,y0+2.55,-.25,.65)}
+   continue;
+  }
+  if(k==='B1'){B(g.conc,face.a,face.b,y0,y1,-.3,0);continue}
+  for(const s of segmentsOf(face,items)){
+   const {a,b,o}=s,w=b-a,t=o?o.type:null,cx=(a+b)/2;
+   if(k==='1'){
+    if(!o||['KT','STAIR','LIFT','HL'].includes(t)){
+     if(o&&t==='HL'&&w<3){wallOpen(B,g,a,b,y0,y1,[{u0:a+.2,u1:b-.2,v0:y0,v1:y0+2.6}],-.2,0,'dglass')}
+     else{B(g.stone,a,b,y0,y1,-.2,0);if(w>2)B(g.louver,a+.4,b-.4,y0+.6,y0+2.6,0,.04)}
+    } else {
+     B(g.stone,a,a+.3,y0,y1,-.25,.05);B(g.stone,b-.3,b,y0,y1,-.25,.05);B(g.stone,a+.3,b-.3,y0+2.9,y1,-.2,0);
+     B(g.dglass,a+.3,b-.3,y0,y0+2.9,-.2,-.14);
+     for(let x=a+.3+1.6;x<b-.6;x+=1.6)B(g.dark,x-.03,x+.03,y0,y0+2.9,-.2,-.1);
+     B(g.dark,a+.3,b-.3,y0+2.2,y0+2.26,-.2,-.1);
+    }
+    B(g.dark,a,b,y0+3.0,y0+3.18,0,.9);// mái hắt
+    continue;
+   }
+   if(!o){B(g.wall,a,b,y0,y1,-.2,0);continue}
+   if(t==='VOID'){B(g.wall,a,a+.2,y0,y1,-.2,0);B(g.wall,b-.2,b,y0,y1,-.2,0);B(g.wall,a,b,y1-.3,y1,-.2,0);B(g.rail,a+.2,b-.2,y0+.1,y0+1.1,-.1,-.08);B(g.dark,a+.2,b-.2,y0+1.1,y0+1.16,-.12,-.05);continue}
+   if(t==='STAIR'){const m=y0+hgt(k)/2;wallOpen(B,g,a,b,y0,y1,[{u0:cx-.6,u1:cx+.6,v0:m-.3,v1:m+.7}]);continue}
+   if(t==='HL'){wallOpen(B,g,a,b,y0,y1,[{u0:a+.2,u1:b-.2,v0:y0+.9,v1:y1-.4}]);B(g.louver,a+.2,b-.2,y0+.9,y1-.4,-.05,-.02);continue}
+   if(t==='LIFT'||t==='KT'){B(g.wall,a,b,y0,y1,-.2,0);continue}
+   const isApt=APT.has(t)||t==='SH';
+   const m=(s.front&&face.ax==='x'&&isApt&&(lvn>=3||(t==='SH'&&lvn===2)))?mapper(o,k):null;
+   if(m&&m.T.logia){
+    // lô gia & cửa sổ đặt đúng vị trí theo mặt bằng căn (KT-A-601)
+    const rng=(x0,x1)=>{const p=m.X(x0),q=m.X(x1);return [Math.max(a+.12,Math.min(p,q)),Math.min(b-.12,Math.max(p,q))]};
+    const ops=[],rec=[];
+    for(const [lx0,lx1,dep] of m.T.logia){const [u0,u1]=rng(lx0,lx1);if(u1-u0<.4)continue;const D=-(dep/1000)*((o.z1-o.z0)/(m.T.D/1000));rec.push({u0,u1,D});ops.push({u0,u1,v0:y0+.12,v1:y1-.3,open:true})}
+    for(const [wx0,wx1] of m.T.wins){const [u0,u1]=rng(wx0,wx1);if(u1-u0>.3&&!rec.some(r=>u0<r.u1&&u1>r.u0))ops.push({u0,u1,v0:y0+.9,v1:y0+2.4})}
+    wallOpen(B,g,a,b,y0,y1,ops);
+    rec.forEach((r,ri)=>{
+     B(g.wall,r.u0,r.u0+.15,y0,y1,r.D,-.2);B(g.wall,r.u1-.15,r.u1,y0,y1,r.D,-.2);
+     B(g.slab,r.u0,r.u1,y0-.05,y0+.1,r.D,0);
+     let dops=[];if(ri===0&&m.T.ldoor){const [d0,d1]=rng(m.T.ldoor[0],m.T.ldoor[1]);const c0=Math.max(r.u0+.2,d0),c1=Math.min(r.u1-.2,d1);if(c1-c0>.5)dops.push({u0:c0,u1:c1,v0:y0+.1,v1:y0+2.3})}
+     wallOpen(B,g,r.u0+.15,r.u1-.15,y0,y1,dops,r.D-.2,r.D);
+     B(g.rail,r.u0+.15,r.u1-.15,y0+.1,y0+1.1,-.08,-.06);B(g.dark,r.u0+.1,r.u1-.1,y0+1.08,y0+1.14,-.11,-.03);
+    });
+   } else {
+    const ops=[];
+    if(!s.front){ops.push({u0:cx-.6,u1:cx+.6,v0:y0+.9,v1:y0+2.3})}
+    else if(w>=6){ops.push({u0:a+w*.28-.7,u1:a+w*.28+.7,v0:y0+.9,v1:y0+2.4},{u0:a+w*.72-.75,u1:a+w*.72+.75,v0:y0+.9,v1:y0+2.4})}
+    else ops.push({u0:cx-Math.min(.8,w/2-.6),u1:cx+Math.min(.8,w/2-.6),v0:y0+.9,v1:y0+2.4});
+    wallOpen(B,g,a,b,y0,y1,ops);
+   }
+  }
+  // khung kiến trúc thò ra (từ tầng 2)
+  if(lvn>=2) for(const [fa,fb] of face.fr){
+   B(g.frame,fa,fa+.3,y0,y1,0,.6);B(g.frame,fb-.3,fb,y0,y1,0,.6);B(g.frame,fa,fb,y0-.1,y0+.12,0,.6);
+  }
+ }
+ if(k==='R'){
+  for(const [x0,x1,z0,z1] of model.foot)g.roof.box(x0,x1,y0-.2,y0+.05,z0,z1);
+  for(const [x0,x1,z0,z1] of model.tum){
+   g.wall.box(x0,x1,y0,y0+5,z0,z1);
+   // lam chắn nắng bao tum
+   g.louver.box(x0+.4,x1-.4,y0+.6,y0+4.4,z0-.06,z0-.02);g.louver.box(x0+.4,x1-.4,y0+.6,y0+4.4,z1+.02,z1+.06);
+   g.louver.box(x0-.06,x0-.02,y0+.6,y0+4.4,z0+.4,z1-.4);g.louver.box(x1+.02,x1+.06,y0+.6,y0+4.4,z0+.4,z1-.4);
+   g.dark.box(x0-.2,x1+.2,y0+5,y0+5.2,z0-.2,z1+.2);
+   g.conc.box(x0+1,x0+3.5,y0+5.2,y0+6.6,z0+1.5,z0+4);g.conc.box(x0+4,x0+6.5,y0+5.2,y0+6.6,z0+1.5,z0+4);// bồn nước
+  }
+ }
+ const grp=new THREE.Group();
+ for(const m of FACADE_MATS){const geo=g[m].geo();if(!geo)continue;const me=new THREE.Mesh(geo,M[m]);me.castShadow=m!=='rail'&&m!=='glass';me.receiveShadow=true;grp.add(me)}
+ return grp;
+}
+
+/* ===== MẶT BẰNG CĂN HỘ theo KT-A-601 (mm; y tính từ mặt ngoài = 0 vào tới hành lang = D) ===== */
+const TPL={
+ A1:{W:7000,D:8000,
+  rooms:[['PN 1',0,3700,0,3400],['Lô gia',3850,7000,0,1100],['Khách',3800,7000,1100,4400],['WC',0,2150,3400,5450],['Sảnh',2150,3800,3400,5450],['Bếp + ăn',3800,7000,4400,8000],['PN 2',0,3700,5450,8000]],
+  furn:[['bed',190,2170,610,2240],['ward',190,1550,2720,3300],['bed',190,2170,6210,7870],['ward',3080,3640,6460,7870],['lav',180,600,3620,4100],['wc',230,830,4450,4850],['sh',1200,2100,4800,5400],['tv',3800,4080,1380,3420],['sofa',6060,6780,1570,3420],['cof',5120,5720,2000,2600],['fridge',3830,4330,4420,5090],['kit',3800,4360,5120,7940],['sink',3830,4330,5380,6150],['hob',3830,4330,6940,7780],['tbl',5430,6810,5150,6080],['ac',6000,6590,420,1060]],
+  logia:[[3850,7000,1100]],ldoor:[4460,5900],wins:[[820,2290]],door:[5710,6590],
+  doors:[[2700,3500,3400,'h'],[2700,3500,5450,'h'],[2150,2150,3600,'v',4300]]},
+ B:{W:5500,D:8000,
+  rooms:[['PN',0,2700,0,3900],['Lô gia',2800,5500,0,1100],['Khách',2700,5500,1100,4100],['Đa năng',0,2700,3900,6400],['Bếp + ăn',2700,5500,4100,8000],['WC',0,2700,6400,8000]],
+  furn:[['bed',180,2140,700,2350],['ward',180,1530,3210,3810],['bed1',180,2140,5300,6350],['desk',2170,2700,5620,6290],['tv',2720,2990,2000,3870],['sofa',4580,5290,1560,3400],['cof',3800,4380,2120,2700],['tbl',3970,5310,4290,5080],['kit',4640,5310,5840,7330],['sink',4700,5160,6000,6800],['kit',3880,5310,7330,8000],['hob',3940,4700,7370,7870],['wc',1250,1590,7240,7870],['lav',1890,2440,7370,7940],['sh',210,950,7400,7870],['ac',4520,5130,420,1050]],
+  logia:[[2800,5500,1100]],ldoor:[3150,4500],wins:[[700,2100]],door:[2870,3730],doors:[[1700,2450,3900,'h'],[2020,2630,6400,'h']]},
+ ST:{W:4500,D:8000,
+  rooms:[['Phòng chính',0,3525,0,5650],['Lô gia',3525,4500,0,2350],['_Phòng chính',3525,4500,2350,5650],['Bếp',0,4500,5650,6400],['WC',0,2600,6400,8000],['Sảnh',2600,4500,6400,8000]],
+  furn:[['bed',180,2110,700,2350],['ward',2800,3360,190,1590],['sofa',210,940,3110,4950],['cof',1380,2000,3790,4410],['tbl',2990,4320,3710,4510],['kit',180,2480,5680,6350],['hob',380,1140,5780,6250],['sink',1640,2370,5780,6250],['fridge',3800,4320,5680,6350],['wc',1240,1600,7240,7870],['lav',1870,2390,7370,7940],['sh',240,970,7400,7870],['ac',3700,4260,630,1270]],
+  logia:[[3525,4500,2350]],ldoor:[3600,4400],wins:[[700,2100]],door:[2800,3650],doors:[[3600,4400,2350,'h'],[1960,2570,6400,'h']]},
+ A3:{W:6900,D:8000,
+  rooms:[['Lô gia',0,2775,0,1200],['Khách',0,2775,1200,4100],['Bếp + ăn',0,2775,4100,8000],['WC',2775,4325,4950,8000],['Sảnh',2775,4325,3750,4950],['PN 1',4325,6900,3750,8000],['PN 2',2775,5925,0,3750],['Lô gia KT',5925,6900,0,3750]],
+  furn:[['kit',0,830,5850,8000],['kit',830,1650,7360,8000],['hob',850,1650,7400,7810],['sink',300,760,6030,6840],['tbl',210,1560,4060,5430],['sofa',240,950,1460,3300],['cof',1250,1890,2030,2670],['tv',2530,2810,1360,3400],['lav',3840,4400,6320,6880],['wc',3720,4090,5110,5710],['sh',3970,4300,7080,7900],['bed',4730,6690,5210,6830],['ward',5370,6630,7330,7900],['bed',3790,5740,1050,2660],['ward',4400,5710,3170,3750],['ac',5860,6470,980,1620]],
+  logia:[[0,2775,1200],[5925,6900,1000]],ldoor:[1010,2380],wins:[[3420,4850]],door:[1780,2650],doors:[[4370,5150,3750,'h'],[2990,3810,3750,'h'],[2775,2775,5000,'v',5700]]},
+ A4:{W:7875,D:8000,
+  rooms:[['PN 1',0,3150,800,3800],['_PN 1',500,3150,0,800],['Đa năng',3150,4800,0,2600],['Lô gia',4800,7875,0,1100],['Khách',4800,7875,1100,3800],['Sảnh',3150,4800,2600,5000],['Bếp + ăn',4900,7875,3800,8000],['PN 2',0,3250,3800,8000],['WC',3250,4900,5000,8000]],
+  furn:[['bed',190,2200,1050,2700],['bed1',3150,4110,220,2220],['ward',190,1820,3820,4380],['ward',190,1820,4420,4980],['bed',600,2200,5720,7650],['wc',3510,3890,5050,5720],['lav',3330,3730,6320,6890],['sh',3290,3640,7080,7900],['kit',7120,7875,5800,7300],['sink',7150,7650,5850,6990],['kit',6150,7875,7300,8000],['hob',6250,7100,7350,7900],['tbl',6310,7690,3900,5270],['sofa',6930,7660,1460,3300],['cof',5980,6600,1980,2600],['tv',4930,5150,1430,3400],['ac',6840,7470,440,1050]],
+  logia:[[4800,7875,1100]],ldoor:[5240,6680],wins:[[1200,2650]],door:[4960,5840],doors:[[2400,3150,3800,'h'],[2300,3100,5000,'h'],[3900,4700,6000,'h']]},
+ SH2:{W:5500,D:7450,
+  rooms:[['PN',0,2825,0,3650],['Lô gia',2825,5500,0,1150],['Khách + ăn',2825,5500,1150,5250],['Bếp',0,2825,3650,5250],['WC',0,1600,5250,7450],['Giặt',1600,2700,5250,7450],['Thang',2700,5500,5250,7450]],
+  furn:[['bed',105,2100,680,2310],['ward',105,1470,2950,3550],['kit',0,700,3650,5250],['sink',140,665,3760,4580],['kit',700,1650,4600,5250],['hob',770,1610,4720,5180],['tbl',4030,5390,3660,5040],['sofa',4660,5360,1560,3370],['cof',3790,4470,2000,2680],['tv',2730,3010,1240,2520],['wc',210,840,6670,7060],['lav',100,700,5600,6200],['stair',2700,4800,5300,7400],['ac',4590,5180,390,1030]],
+  logia:[[2825,5500,1150]],ldoor:[3040,4480],wins:[[525,2000]],doors:[[1850,2600,3650,'h'],[1600,1600,5500,'v',6200]]},
+ SH1:{W:5500,D:7450,rooms:[['Kinh doanh',0,5500,0,7450]],furn:[['stair',1290,3700,6400,7330]],shop:true}
+};
+TPL.A2=TPL.A1;
+function shopTpl(Wm,Dm){const W=Wm*1000,D=Dm*1000;return {W,D,shop:true,
+ rooms:[['Kinh doanh',0,W,0,D-1800],['WC',0,1500,D-1800,D],['Kho',1500,W-1200,D-1800,D],['Thang',W-1200,W,D-4200,D]],
+ furn:[['stair',W-1150,W-60,D-4100,D-250],['wc',300,800,D-900,D-250],['lav',900,1400,D-700,D-250],['desk',600,2800,1600,2200]]}}
+function tplOf(o,k){
+ if(o.zc==null)return null;
+ if(o.type==='SH')return k==='1'?TPL.SH1:TPL.SH2;
+ if(o.type==='SHOP')return shopTpl(o.x1-o.x0,o.z1-o.z0);
+ return TPL[o.type]||null;
+}
+// ánh xạ toạ độ bản vẽ căn → toạ độ khối nhà
+function mapper(o,k){
+ const T=tplOf(o,k);if(!T)return null;
+ const W=o.x1-o.x0,zf=o.zc===o.z0?o.z1:o.z0,zc=o.zc;
+ const X=x=>o.flip?o.x1-x/T.W*W:o.x0+x/T.W*W,Z=y=>zf+(y/T.D)*(zc-zf);
+ const R=(x0,x1,y0,y1)=>{const a=X(x0),b=X(x1),c=Z(y0),d=Z(y1);return [Math.min(a,b),Math.max(a,b),Math.min(c,d),Math.max(c,d)]};
+ return {T,X,Z,R};
+}
+function assignFlip(items){
+ const rows={};for(const o of items){if(o.zc==null)continue;(rows[o.z0+'|'+o.z1]??=[]).push(o)}
+ for(const r of Object.values(rows)){r.sort((p,q)=>p.x0-q.x0);r.forEach((o,i)=>o.flip=i%2===1)}
+}
+const FH={bed:[.48,'bed'],bed1:[.48,'bed'],ward:[1.9,'wood'],sofa:[.72,'fab'],cof:[.4,'wood'],tbl:[.76,'wood'],desk:[.75,'wood'],tv:[.5,'dark'],kit:[.88,'white'],fridge:[1.8,'metal'],wc:[.42,'white'],lav:[.85,'white'],sh:[.06,'white'],ac:[.65,'metal']};
+
+function buildInterior(items,k){
+ const g=new GB(),y0=base(k)+.04,h=1.25,t=.1;
+ const rg={};for(const c in RCAT)rg[c]=new GB();
+ const fg={};for(const c in FM)fg[c]=new GB();
+ const rooms=[];
+ for(const o of items){
+  if(o.type==='HAM'||o.type==='VOID')continue;
+  const {x0,x1,z0,z1}=o;
+  g.box(x0,x1,y0,y0+h,z0,z0+t);g.box(x0,x1,y0,y0+h,z1-t,z1);g.box(x0,x0+t,y0,y0+h,z0,z1);g.box(x1-t,x1,y0,y0+h,z0,z1);
+  const m=mapper(o,k);if(!m)continue;
+  for(const [nm,a,b,c,d] of m.T.rooms){
+   const [X0,X1,Z0,Z1]=m.R(a,b,c,d);
+   rg[catOf(nm)].box(X0+.03,X1-.03,y0+.03,y0+.05,Z0+.03,Z1-.03);
+   const tt=.08,hh=h*.94;
+   if(X0>x0+.2)g.box(X0-tt/2,X0+tt/2,y0,y0+hh,Z0,Z1);
+   if(X1<x1-.2)g.box(X1-tt/2,X1+tt/2,y0,y0+hh,Z0,Z1);
+   if(Z0>z0+.2)g.box(X0,X1,y0,y0+hh,Z0-tt/2,Z0+tt/2);
+   if(Z1<z1-.2)g.box(X0,X1,y0,y0+hh,Z1-tt/2,Z1+tt/2);
+   if(!nm.startsWith('_')&&(X1-X0)*(Z1-Z0)>2.2)rooms.push({n:nm,p:[(X0+X1)/2,(Z0+Z1)/2]});
+  }
+  for(const [kd,a,b,c,d] of m.T.furn){
+   const [X0,X1,Z0,Z1]=m.R(a,b,c,d);
+   if(kd==='stair'){const n=12,along=(Z1-Z0)>(X1-X0);for(let i=0;i<n;i++){const f0=i/n,f1=(i+1)/n,hh=.18*(i+1);
+     if(along)fg.white.box(X0,X1,y0,y0+hh,Z0+(Z1-Z0)*f0,Z0+(Z1-Z0)*f1);else fg.white.box(X0+(X1-X0)*f0,X0+(X1-X0)*f1,y0,y0+hh,Z0,Z1)}continue}
+   if(kd==='sink'||kd==='hob'){fg.metal.box(X0+.05,X1-.05,y0+.88,y0+.9,Z0+.05,Z1-.05);continue}
+   const f=FH[kd];if(!f)continue;
+   if(kd==='tbl'){fg.wood.box(X0+.15,X1-.15,y0+.7,y0+.76,Z0+.15,Z1-.15);fg.wood.box((X0+X1)/2-.05,(X0+X1)/2+.05,y0,y0+.7,(Z0+Z1)/2-.05,(Z0+Z1)/2+.05);
+    const cw=.4;for(const fx of [.28,.72])for(const fz of [0,1]){const cx=X0+(X1-X0)*fx,cz=fz?Z1-.05-cw/2:Z0+.05+cw/2;fg.fab.box(cx-cw/2,cx+cw/2,y0,y0+.45,cz-cw/2,cz+cw/2)}continue}
+   if(kd==='bed'||kd==='bed1'){fg.wood.box(X0,X1,y0,y0+.3,Z0,Z1);fg.bed.box(X0+.04,X1-.04,y0+.3,y0+.5,Z0+.04,Z1-.04);continue}
+   if(kd==='sofa'){fg.fab.box(X0,X1,y0,y0+.42,Z0,Z1);const thin=(X1-X0)<(Z1-Z0);if(thin){const bx=o.flip?X0:X1;fg.fab.box(Math.min(bx,bx+(o.flip?.2:-.2)),Math.max(bx,bx+(o.flip?.2:-.2)),y0,y0+.78,Z0,Z1)}continue}
+   fg[f[1]].box(X0,X1,y0,y0+f[0],Z0,Z1);
+  }
+ }
+ const mk=(gb,mat)=>{const geo=gb.geo();if(!geo)return null;const me=new THREE.Mesh(geo,mat);me.castShadow=true;me.receiveShadow=true;return me};
+ const walls=mk(g,M.iwall);
+ const rGrp=new THREE.Group();for(const c in rg){const m=mk(rg[c],RM[c]);if(m){m.castShadow=false;rGrp.add(m)}}
+ const fGrp=new THREE.Group();for(const c in fg){const m=mk(fg[c],FM[c]);if(m)fGrp.add(m)}
+ return {walls,rGrp,fGrp,rooms};
+}
+
+function buildSlab(model,k){
+ const g=new GB(),y=base(k);
+ for(const [x0,x1,z0,z1] of model.foot)g.box(x0,x1,y-.22,y,z0,z1);
+ const me=new THREE.Mesh(g.geo(),M.slab);me.receiveShadow=true;return me;
+}
+
+const boxG=new THREE.BoxGeometry(1,1,1);boxG.translate(0,.5,0);
+const plateMat=new THREE.MeshStandardMaterial({roughness:.8});
+const volMat=new THREE.MeshStandardMaterial({roughness:.6,transparent:true,opacity:.92});
+function buildInst(items,k,mat){
+ const im=new THREE.InstancedMesh(boxG,mat,items.length);im.userData.items=items;im.userData.k=k;
+ im.instanceMatrix.setUsage(THREE.DynamicDrawUsage);
+ const c=new THREE.Color();items.forEach((o,i)=>{c.set(TYPES[o.type].c);im.setColorAt(i,c)});
+ return im;
+}
+
+/* ================= CẢNH ================= */
+const view=document.getElementById('view');
+const renderer=new THREE.WebGLRenderer({antialias:true});
+renderer.setPixelRatio(Math.min(devicePixelRatio,2));renderer.shadowMap.enabled=true;renderer.shadowMap.type=THREE.PCFSoftShadowMap;
+renderer.toneMapping=THREE.ACESFilmicToneMapping;renderer.toneMappingExposure=1.05;
+view.appendChild(renderer.domElement);
+const scene=new THREE.Scene();
+const dark=matchMedia('(prefers-color-scheme: dark)').matches&&document.documentElement.dataset.theme!=='light'||document.documentElement.dataset.theme==='dark';
+scene.background=new THREE.Color(dark?'#1b1d20':'#dfe4e6');scene.fog=new THREE.Fog(scene.background,500,1100);
+const camera=new THREE.PerspectiveCamera(40,1,0.5,3000);
+camera.position.set(-170,230,280);
+const controls=new OrbitControls(camera,renderer.domElement);controls.enableDamping=true;controls.maxPolarAngle=Math.PI*.495;controls.target.set(0,0,0);
+scene.add(new THREE.HemisphereLight('#ffffff','#8a8370',.85));
+const sun=new THREE.DirectionalLight('#fff4e0',2.1);sun.position.set(-160,260,120);sun.castShadow=true;
+sun.shadow.mapSize.set(4096,4096);Object.assign(sun.shadow.camera,{left:-260,right:260,top:200,bottom:-200,near:10,far:700});sun.shadow.bias=-.0004;sun.shadow.normalBias=.4;
+scene.add(sun);
+
+// mặt đất & cảnh quan
+const site=new THREE.Group();scene.add(site);
+const W=(px)=>px/S;
+const ground=new THREE.Mesh(new THREE.PlaneGeometry(1400,1400),new THREE.MeshStandardMaterial({color:dark?'#3a4038':'#c9cfbf',roughness:1}));
+ground.rotation.x=-Math.PI/2;ground.position.y=-.47;ground.receiveShadow=true;scene.add(ground);
+function flat(x0,x1,z0,z1,col,y=-.44){const m=new THREE.Mesh(new THREE.BoxGeometry(Math.abs(x1-x0),.04,Math.abs(z1-z0)),new THREE.MeshStandardMaterial({color:col,roughness:1}));m.position.set((x0+x1)/2-CX,y,(z0+z1)/2-CZ);m.receiveShadow=true;site.add(m);return m}
+// khu đất dự án (sân lát) và đường quy hoạch N13,N14,N15,B2,D1,D2,D4
+flat(W(150),W(1330),W(100),W(825),'#d8d4cb',-.455);
+const RD='#5d6166',rw=12;
+[[110,1340,110],[230,880,345],[300,880,578],[420,1340,815]].forEach(([a,b,y])=>flat(W(a),W(b),W(y)-rw/2,W(y)+rw/2,RD,-.43));
+[[880,110,815],[1095,110,815],[1320,110,815]].forEach(([x,a,b])=>flat(W(x)-rw/2,W(x)+rw/2,W(a),W(b),RD,-.43));
+flat(W(240),W(850),W(365),W(560),'#a9c29a',-.44);// khu đất KDC Lộc An
+// thảm cỏ quanh từng khối
+[[200,800,150,320],[910,1080,180,800],[1110,1300,140,790],[350,720,600,790]].forEach(([a,b,c,d])=>flat(W(a),W(b),W(c),W(d),'#b8cba4',-.448));
+// cây xanh
+const trees=[];const rnd=(()=>{let s=7;return()=>(s=(s*16807)%2147483647)/2147483647})();
+function occupied(x,z){for(const b of buildings){const bb=b.box;if(x>bb.min.x-4&&x<bb.max.x+4&&z>bb.min.z-4&&z<bb.max.z+4)return true}return false}
+
+/* ================= DỰNG CÁC KHỐI ================= */
+const buildings=[];
+for(const def of BLD){
+ const model=def.mk();
+ const grp=new THREE.Group();grp.position.set(def.ox-CX,0,def.oz-CZ);grp.rotation.y=def.rot;scene.add(grp);
+ const b={def,model,grp,levels:{}};
+ for(const k of LV){
+  const lg=new THREE.Group();grp.add(lg);
+  const items=model.levels[k]||[];
+  assignFlip(items);
+  const L={g:lg,items};
+  L.fac=buildFacadeLevel(model,k,items);lg.add(L.fac);
+  if(k!=='R'){L.slab=buildSlab(model,k);lg.add(L.slab)}
+  if(items.length){
+   const IN=buildInterior(items,k);L.int=IN.walls;L.rooms=IN.rGrp;L.furn=IN.fGrp;L.roomLbl=IN.rooms;lg.add(L.int,L.rooms,L.furn);
+   L.plate=buildInst(items,k,plateMat);L.vol=buildInst(items,k,volMat);lg.add(L.plate,L.vol);
+  }
+  b.levels[k]=L;
+ }
+ grp.updateMatrixWorld(true);
+ b.box=new THREE.Box3().setFromObject(b.levels['5'].fac);
+ const c=b.box.getCenter(new THREE.Vector3());
+ b.center=c;
+ buildings.push(b);
+}
+// cây: dọc đường & quanh khu
+{
+ const trunk=new THREE.CylinderGeometry(.18,.25,2.4,6);trunk.translate(0,1.2,0);
+ const crown=new THREE.IcosahedronGeometry(2.3,1);crown.translate(0,3.9,0);
+ const pts=[];
+ for(let i=0;i<900&&pts.length<420;i++){const x=W(160+rnd()*1160)-CX,z=W(110+rnd()*705)-CZ;if(occupied(x,z))continue;
+  const px=(x+CX)*S,pz=(z+CZ)*S;let road=false;for(const y of [110,345,578,815])if(Math.abs(pz-y)<30)road=true;for(const xx of [880,1095,1320])if(Math.abs(px-xx)<30)road=true;
+  if(road)continue;if(px>245&&px<845&&pz>370&&pz<555&&rnd()>.25)continue;pts.push([x,z,.75+rnd()*.6])}
+ const tI=new THREE.InstancedMesh(trunk,new THREE.MeshStandardMaterial({color:'#6d5844'}),pts.length);
+ const cI=new THREE.InstancedMesh(crown,new THREE.MeshStandardMaterial({color:'#5f8a4a',roughness:.9,flatShading:true}),pts.length);
+ const m=new THREE.Matrix4(),q=new THREE.Quaternion(),col=new THREE.Color();
+ pts.forEach(([x,z,s],i)=>{m.compose(new THREE.Vector3(x,-.45,z),q,new THREE.Vector3(s,s,s));tI.setMatrixAt(i,m);cI.setMatrixAt(i,m);col.setHSL(.25+rnd()*.06,.35,.32+rnd()*.1);cI.setColorAt(i,col)});
+ tI.castShadow=cI.castShadow=true;site.add(tI,cI);
+}
+
+/* ================= TRẠNG THÁI & HIỂN THỊ ================= */
+const st={bld:'all',fl:'all',mode:'cut',types:new Set(),fac:true,int:true,lbl:true,rc:true,fu:true,rl:true};
+const idx=k=>LV.indexOf(k);
+function levelVisible(k){
+ const f=st.fl;
+ if(f==='all')return k!=='B1';
+ if(st.mode==='explode')return true;
+ if(st.mode==='only')return k===f;
+ if(f==='B1')return k==='B1';
+ if(f==='R')return k!=='B1';
+ return k!=='B1'&&idx(k)<=idx(f);
+}
+function isOpen(k){
+ if(st.mode==='explode'&&st.fl!=='all')return k!=='R';
+ return st.fl!=='all'&&st.fl!=='R'&&k===st.fl;
+}
+const mtx=new THREE.Matrix4(),cA=new THREE.Color(),cB=new THREE.Color('#cfcfcf');
+function refresh(){
+ const tf=st.types.size>0;
+ for(const k of FACADE_MATS){const m=M[k];const gh=tf;m.transparent=gh;m.opacity=gh?.13:1;m.depthWrite=!gh;m.needsUpdate=true}
+ for(const b of buildings){
+  const show=st.bld==='all'||st.bld===b.def.name;
+  b.grp.visible=show;
+  for(const k of LV){
+   const L=b.levels[k];const vis=levelVisible(k),open=isOpen(k);
+   L.g.visible=vis;L.g.position.y=st.mode==='explode'&&st.fl!=='all'?(idx(k)-1)*5.5:0;
+   L.fac.visible=st.fac&&!open;
+   if(L.slab)L.slab.visible=true;
+   if(L.int){L.int.visible=open&&st.int;L.rooms.visible=open&&st.rc;L.furn.visible=open&&st.fu}
+   if(L.plate){
+    const items=L.items,y0=base(k),hh=hgt(k);
+    L.plate.visible=open;L.vol.visible=!open&&tf&&k!=='B1';
+    items.forEach((o,i)=>{
+     const match=!tf||st.types.has(o.type)||(st.types.has('CC')&&o.type==='CC');
+     const w=o.x1-o.x0-.12,d=o.z1-o.z0-.12,cx=(o.x0+o.x1)/2,cz=(o.z0+o.z1)/2;
+     mtx.makeScale(w,.06,d);mtx.setPosition(cx,y0+.005+(o.yo||0),cz);L.plate.setMatrixAt(i,mtx);
+     cA.set(TYPES[o.type].c);if(!match)cA.lerp(cB,.8);L.plate.setColorAt(i,cA);
+     if(match&&tf&&!['HL','KT','STAIR','LIFT','VOID','HAM','NUOC'].includes(o.type)){mtx.makeScale(w-.3,hh-.45,d-.3);mtx.setPosition(cx,y0+.1,cz)}else mtx.makeScale(0,0,0);
+     L.vol.setMatrixAt(i,mtx);
+    });
+    L.plate.instanceMatrix.needsUpdate=L.vol.instanceMatrix.needsUpdate=true;L.plate.instanceColor.needsUpdate=true;
+    L.plate.computeBoundingSphere();L.vol.computeBoundingSphere();
+   }
+  }
+ }
+ ground.visible=!(st.fl==='B1');site.visible=document.getElementById('oSite').checked&&st.fl!=='B1';
+ document.getElementById('flInfo').textContent=st.fl==='all'?'Toàn bộ công trình':st.fl==='B1'?'Tầng hầm · cốt -3,300':st.fl==='R'?'Tum + mái · cốt +29,200':`Tầng ${st.fl} · cốt +${base(st.fl).toFixed(3).replace('.',',')}`;
+ for(const e of document.querySelectorAll('#bFl .b'))e.classList.toggle('on',e.dataset.f===st.fl);
+ for(const e of document.querySelectorAll('#bBld .b'))e.classList.toggle('on',e.dataset.b===st.bld);
+ for(const e of document.querySelectorAll('#bMode .b'))e.classList.toggle('on',e.dataset.m===st.mode);
+ for(const e of document.querySelectorAll('#bTy .b'))e.classList.toggle('on',st.types.has(e.dataset.t));
+ buildLabels();stats();
+}
+
+/* ================= THỐNG KÊ ================= */
+function countFor(names){
+ const c={};for(const t of FILTER)c[t]=0;
+ for(const b of buildings){if(!names.includes(b.def.name))continue;
+  for(const k of LV){const items=b.model.levels[k]||[];for(const o of items){
+   if(APT.has(o.type))c[o.type]++;else if((o.type==='SH'||o.type==='SHOP'||o.type==='CC')&&k==='1')c[o.type]++;}}}
+ return c;
+}
+function stats(){
+ const names=st.bld==='all'?BLD.map(d=>d.name):[st.bld];
+ const c=countFor(names);const apt=['A1','A2','A3','A4','B','ST','SH'].reduce((s,t)=>s+c[t],0);
+ document.getElementById('stScope').textContent=st.bld==='all'?'toàn khu':'khối '+st.bld;
+ document.getElementById('stats').innerHTML=['A1','A2','A3','A4','B','ST','SH','SHOP'].filter(t=>c[t]).map(t=>`<tr><td><span class="sw" style="display:inline-block;width:10px;height:10px;border-radius:2px;background:${TYPES[t].c};margin-right:6px"></span>${TYPES[t].n}</td><td>${c[t]}</td></tr>`).join('')+`<tr><td><b>Tổng căn hộ</b></td><td><b>${apt}</b></td></tr>`;
+}
+
+/* ================= NHÃN ================= */
+const lblBox=document.getElementById('labels');let labels=[];
+function buildLabels(){
+ lblBox.innerHTML='';labels=[];
+ for(const b of buildings){if(!b.grp.visible)continue;
+  const top=st.fl==='all'||st.fl==='R'?36:Math.max(4,base(st.fl==='B1'?'1':st.fl)+5);
+  const el=document.createElement('div');el.className='lb bd';el.innerHTML=`${b.def.name}<small>${b.def.info.split(' · ')[0]}</small>`;lblBox.appendChild(el);
+  labels.push({el,p:new THREE.Vector3(b.center.x,top+(st.mode==='explode'&&st.fl!=='all'?55:0),b.center.z),bd:true});
+ }
+ if(!st.lbl||st.fl==='all'||st.fl==='R'||st.mode==='explode')return;
+ const single=st.bld!=='all';
+ for(const b of buildings){if(!b.grp.visible)continue;const L=b.levels[st.fl];if(!L)continue;
+  for(const o of L.items){
+   if(['HL','LIFT','VOID','KT','HAM'].includes(o.type)&&!single)continue;
+   if(['HL','VOID'].includes(o.type))continue;
+   if(!single&&!APT.has(o.type)&&o.type!=='SH')continue;
+   const p=new THREE.Vector3((o.x0+o.x1)/2,base(st.fl)+2.4,(o.z0+o.z1)/2).applyMatrix4(b.grp.matrixWorld);
+   const el=document.createElement('div');el.className='lb';
+   const code=b.model.code(o,st.fl);
+   el.textContent=APT.has(o.type)?`${code} · ${o.type}`:code.replace(' (tầng 2)','');
+   lblBox.appendChild(el);labels.push({el,p});
+  }
+  if(single&&st.rl&&L.roomLbl)for(const r of L.roomLbl){
+   const p=new THREE.Vector3(r.p[0],base(st.fl)+.6,r.p[1]).applyMatrix4(b.grp.matrixWorld);
+   const el=document.createElement('div');el.className='lb rm';el.textContent=r.n;lblBox.appendChild(el);labels.push({el,p,rm:true});
+  }}
+}
+const v3=new THREE.Vector3();
+function placeLabels(){
+ const w=renderer.domElement.clientWidth,h=renderer.domElement.clientHeight;
+ const dist=camera.position.distanceTo(controls.target);
+ for(const l of labels){v3.copy(l.p).project(camera);
+  const vis=v3.z<1&&v3.x>-1.1&&v3.x<1.1&&v3.y>-1.1&&v3.y<1.1&&(l.bd||(l.rm?dist<75:dist<260));
+  l.el.style.display=vis?'':'none';if(vis){l.el.style.left=((v3.x+1)/2*w)+'px';l.el.style.top=((1-v3.y)/2*h)+'px'}}
+}
+
+/* ================= THẺ THÔNG TIN ================= */
+const card=document.getElementById('card'),cBody=document.getElementById('cBody');
+document.getElementById('cX').onclick=()=>{card.style.display='none';hl.visible=false};
+const NM={bed:'Giường đôi',bed1:'Giường đơn',ward:'Tủ áo',sofa:'Sofa',cof:'Bàn trà',tbl:'Bàn ăn',desk:'Bàn',tv:'Kệ TV',kit:'Tủ bếp',fridge:'Tủ lạnh',wc:'Bồn cầu',lav:'Lavabo',sh:'Tắm đứng',ac:'Cục nóng ĐH',stair:'Cầu thang',sink:'Chậu rửa',hob:'Bếp nấu'};
+const pv={rc:true,fu:true,rl:true};
+function planSVG(T,wm,dm){
+ if(!T)return'';
+ const PW=300,sc=Math.min(PW/T.W,260/T.D),W2=T.W*sc,H2=T.D*sc,ox=(320-W2)/2,oy=26;
+ const X=x=>ox+x*sc,Y=y=>oy+y*sc;let s=`<svg id="plan" viewBox="0 0 320 ${H2+60}" role="img" aria-label="Mặt bằng căn hộ" font-family="Be Vietnam Pro,sans-serif">`;
+ s+=`<text x="160" y="14" font-size="10.5" text-anchor="middle" fill="currentColor">Mặt ngoài (lô gia, cửa sổ)</text>`;
+ for(const [nm,a,b,c,d] of T.rooms){s+=`<rect x="${X(a)}" y="${Y(c)}" width="${(b-a)*sc}" height="${(d-c)*sc}" fill="${pv.rc?RCAT[catOf(nm)]:'#fff'}" stroke="#2b2f33" stroke-width="1.3"/>`;
+  if(catOf(nm)==='lg')s+=`<rect x="${X(a)}" y="${Y(c)}" width="${(b-a)*sc}" height="${(d-c)*sc}" fill="url(#hat)" opacity=".5"/>`}
+ s+=`<defs><pattern id="hat" width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><line x1="0" y1="0" x2="0" y2="6" stroke="#8aa0b8" stroke-width="1"/></pattern></defs>`;
+ if(pv.fu)for(const [k,a,b,c,d] of T.furn){const x=X(a),y=Y(c),w=(b-a)*sc,h=(d-c)*sc,cx=x+w/2,cy=y+h/2;const st='fill="#fff" stroke="#5b6670" stroke-width=".8"';
+  if(k==='bed'||k==='bed1'){s+=`<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="2" ${st}/>`;const hz=w>h;const pw=hz?w*.16:w*.38,ph=hz?h*.38:h*.16;const n=k==='bed'?2:1;for(let i=0;i<n;i++){const px=hz?x+3:x+(w/(n))*i+(w/n-pw)/2,py=hz?y+(h/n)*i+(h/n-ph)/2:y+3;s+=`<rect x="${px}" y="${py}" width="${pw}" height="${ph}" rx="1.5" fill="#eef2f6" stroke="#5b6670" stroke-width=".7"/>`}}
+  else if(k==='ward'){s+=`<rect x="${x}" y="${y}" width="${w}" height="${h}" ${st}/><line x1="${w>h?x:cx}" y1="${w>h?cy:y}" x2="${w>h?x+w:cx}" y2="${w>h?cy:y+h}" stroke="#5b6670" stroke-width=".7"/>`}
+  else if(k==='sofa'){s+=`<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="3" fill="#dbe6f4" stroke="#5b6670" stroke-width=".8"/>`}
+  else if(k==='cof'){s+=`<circle cx="${cx}" cy="${cy}" r="${Math.min(w,h)/2}" fill="none" stroke="#5b6670" stroke-dasharray="2 2"/>`}
+  else if(k==='tbl'){const c=Math.min(w,h)*.28;s+=`<rect x="${x+c*.7}" y="${y+c*.7}" width="${w-c*1.4}" height="${h-c*1.4}" fill="none" stroke="#5b6670" stroke-dasharray="3 2"/>`;for(const fx of [.28,.72])for(const fy of [0,1])s+=`<rect x="${x+w*fx-c/2}" y="${fy?y+h-c:y}" width="${c}" height="${c}" fill="none" stroke="#5b6670" stroke-dasharray="2 1.5"/>`}
+  else if(k==='kit'){s+=`<rect x="${x}" y="${y}" width="${w}" height="${h}" fill="#f4f4f4" stroke="#5b6670" stroke-width=".8"/>`}
+  else if(k==='sink'){s+=`<rect x="${x+1}" y="${y+1}" width="${w-2}" height="${h/2-1.5}" rx="2" fill="#fff" stroke="#5b6670" stroke-width=".7"/><rect x="${x+1}" y="${cy+.5}" width="${w-2}" height="${h/2-1.5}" rx="2" fill="#fff" stroke="#5b6670" stroke-width=".7"/>`}
+  else if(k==='hob'){const r=Math.min(w,h)/4.5;s+=w>h?`<circle cx="${x+w*.28}" cy="${cy}" r="${r}" ${st}/><circle cx="${x+w*.72}" cy="${cy}" r="${r}" ${st}/>`:`<circle cx="${cx}" cy="${y+h*.28}" r="${r}" ${st}/><circle cx="${cx}" cy="${y+h*.72}" r="${r}" ${st}/>`}
+  else if(k==='wc'){s+=`<ellipse cx="${cx}" cy="${cy}" rx="${w/2}" ry="${h/2}" ${st}/>`}
+  else if(k==='lav'){s+=`<ellipse cx="${cx}" cy="${cy}" rx="${w/2}" ry="${h/2}" ${st}/><circle cx="${cx}" cy="${cy}" r="1.2" fill="#5b6670"/>`}
+  else if(k==='sh'){s+=`<rect x="${x}" y="${y}" width="${w}" height="${h}" ${st}/><line x1="${x}" y1="${y}" x2="${x+w}" y2="${y+h}" stroke="#5b6670" stroke-width=".6"/><line x1="${x+w}" y1="${y}" x2="${x}" y2="${y+h}" stroke="#5b6670" stroke-width=".6"/>`}
+  else if(k==='ac'){s+=`<rect x="${x}" y="${y}" width="${w}" height="${h}" ${st}/><circle cx="${cx}" cy="${cy}" r="${Math.min(w,h)*.38}" fill="none" stroke="#5b6670" stroke-width=".7"/>`}
+  else if(k==='stair'){const hz=w>h,n=10;s+=`<rect x="${x}" y="${y}" width="${w}" height="${h}" fill="#eceff2" stroke="#5b6670" stroke-width=".8"/>`;for(let i=1;i<n;i++)s+=hz?`<line x1="${x+w*i/n}" y1="${y}" x2="${x+w*i/n}" y2="${y+h}" stroke="#5b6670" stroke-width=".5"/>`:`<line x1="${x}" y1="${y+h*i/n}" x2="${x+w}" y2="${y+h*i/n}" stroke="#5b6670" stroke-width=".5"/>`}
+  else s+=`<rect x="${x}" y="${y}" width="${w}" height="${h}" fill="#e9e3da" stroke="#5b6670" stroke-width=".8"/>`;}
+ // cửa sổ & cửa
+ for(const [a,b] of T.wins||[])s+=`<rect x="${X(a)}" y="${oy-2}" width="${(b-a)*sc}" height="4" fill="#9ec3e6" stroke="#2b2f33" stroke-width=".7"/>`;
+ if(T.ldoor){const lg=T.logia[0];s+=`<rect x="${X(T.ldoor[0])}" y="${Y(lg[2])-2}" width="${(T.ldoor[1]-T.ldoor[0])*sc}" height="4" fill="#9ec3e6" stroke="#2b2f33" stroke-width=".7"/>`}
+ if(T.door){const r=(T.door[1]-T.door[0])*sc,x0=X(T.door[0]),y0=Y(T.D);s+=`<rect x="${x0}" y="${y0-2}" width="${r}" height="4" fill="#fff"/><path d="M${x0} ${y0} L${x0} ${y0-r} A${r} ${r} 0 0 1 ${x0+r} ${y0}" fill="none" stroke="#c0392b" stroke-width="1"/>`}
+ for(const d of T.doors||[]){if(d[3]==='h'){const x0=X(d[0]),r=(d[1]-d[0])*sc,y0=Y(d[2]);s+=`<rect x="${x0}" y="${y0-1.5}" width="${r}" height="3" fill="#fff"/><path d="M${x0} ${y0} L${x0} ${y0-r} A${r} ${r} 0 0 1 ${x0+r} ${y0}" fill="none" stroke="#5b6670" stroke-width=".7"/>`}
+  else{const x0=X(d[0]),y0=Y(d[2]),r=(d[4]-d[2])*sc;s+=`<rect x="${x0-1.5}" y="${y0}" width="3" height="${r}" fill="#fff"/><path d="M${x0} ${y0} L${x0+r} ${y0} A${r} ${r} 0 0 1 ${x0} ${y0+r}" fill="none" stroke="#5b6670" stroke-width=".7"/>`}}
+ s+=`<rect x="${ox}" y="${oy}" width="${W2}" height="${H2}" fill="none" stroke="#111" stroke-width="3.2"/>`;
+ if(pv.rl)for(const [nm,a,b,c,d] of T.rooms){if(nm.startsWith('_'))continue;const w=(b-a)*sc,h=(d-c)*sc;if(w<22||h<12)continue;const ar=((b-a)*(d-c)/1e6).toFixed(1).replace('.',',');
+  s+=`<text x="${X(a)+w/2}" y="${Y(c)+h/2}" font-size="${w<50?8.5:10}" font-weight="600" text-anchor="middle" fill="#1d2125" paint-order="stroke" stroke="rgba(255,255,255,.85)" stroke-width="2.5">${nm}</text><text x="${X(a)+w/2}" y="${Y(c)+h/2+10}" font-size="8" text-anchor="middle" fill="#46505a" paint-order="stroke" stroke="rgba(255,255,255,.85)" stroke-width="2">${ar} m²</text>`}
+ s+=`<text x="160" y="${oy+H2+16}" font-size="10.5" text-anchor="middle" fill="currentColor">Hành lang · cửa chính (đỏ)</text><text x="160" y="${oy+H2+30}" font-size="10" text-anchor="middle" fill="currentColor">Bản vẽ: ${(T.W/1000).toFixed(3).replace('.',',')} × ${(T.D/1000).toFixed(2).replace('.',',')} m (tim trục)</text></svg>`;
+ return s;
+}
+function planBlock(T,wm,dm){
+ if(!T)return'';
+ const rows=T.rooms.filter(r=>!r[0].startsWith('_')).map(([n,a,b,c,d])=>`<tr><td><span style="display:inline-block;width:9px;height:9px;border-radius:2px;background:${RCAT[catOf(n)]};border:1px solid #9aa;margin-right:5px"></span>${n}</td><td style="text-align:right">${((b-a)*(d-c)/1e6).toFixed(1).replace('.',',')} m²</td></tr>`).join('');
+ return `<div class="btns" id="pvT" style="margin-top:8px"><button class="b ${pv.rc?'on':''}" data-p="rc">Màu công năng</button><button class="b ${pv.fu?'on':''}" data-p="fu">Đồ đạc</button><button class="b ${pv.rl?'on':''}" data-p="rl">Tên phòng</button></div>
+ <div id="pvS">${planSVG(T,wm,dm)}</div>
+ <table id="stats" style="margin-top:6px">${rows}</table>
+ <p class="note">Vị trí phòng, cửa, thiết bị vệ sinh, tủ bếp, giường, tủ áo, sofa, bàn ăn và cục nóng điều hoà lấy theo bản vẽ chi tiết căn hộ KT-A-601. Diện tích từng phòng đo theo bản vẽ (gần đúng, tính cả tường).</p>`;
+}
+function bindPv(T,wm,dm){const e=document.getElementById('pvT');if(!e)return;e.onclick=ev=>{const k=ev.target.closest('.b')?.dataset.p;if(!k)return;pv[k]=!pv[k];ev.target.closest('.b').classList.toggle('on',pv[k]);document.getElementById('pvS').innerHTML=planSVG(T,wm,dm)}}
+function showItem(b,o,k){
+ const T=TYPES[o.type];const code=b.model.code(o,k);const wm=o.x1-o.x0,dm=o.z1-o.z0;
+ const lvl=LVN[k]||('Tầng '+k);
+ const area=T.a?`${String(T.a).replace('.',',')} m² (thông thủy)`:`≈ ${(wm*dm).toFixed(1).replace('.',',')} m² (tim trục)`;
+ cBody.innerHTML=`<h2>${code}</h2><div style="color:var(--mute)">${T.n}${T.pn?' · '+T.pn:''}</div>
+ <dl><dt>Khối</dt><dd>${b.def.name} (${b.def.info.split(' · ')[0]})</dd><dt>Tầng</dt><dd>${lvl} · cốt ${base(k)>=0?'+':''}${base(k).toFixed(3).replace('.',',')}</dd>
+ <dt>Diện tích</dt><dd>${area}</dd><dt>Bước cột × sâu</dt><dd>${wm.toFixed(2).replace('.',',')} × ${dm.toFixed(1).replace('.',',')} m</dd>
+ ${o.type==='SH'?'<dt>Ghi chú</dt><dd>Căn 2 tầng T1–T2</dd>':''}${APT.has(o.type)?'<dt>Cửa chính</dt><dd>Dg 880×2050, EI15</dd>':''}</dl>
+ ${planBlock(tplOf(o,k),wm,dm)}`;
+ bindPv(tplOf(o,k),wm,dm);
+ card.style.display='block';
+ hl.visible=true;hl.scale.set(wm+.2,hgt(k),dm+.2);hl.position.set((o.x0+o.x1)/2,base(k),(o.z0+o.z1)/2);
+ b.levels[k].g.add(hl);
+}
+function showType(t){
+ const T=TYPES[t];const c=countFor(st.bld==='all'?BLD.map(d=>d.name):[st.bld]);
+ let ex=null;for(const b of buildings){for(const k of LV){for(const o of b.model.levels[k]||[])if(o.type===t){ex={o,k};break}if(ex)break}if(ex)break}
+ const wm=ex?ex.o.x1-ex.o.x0:0,dm=ex?ex.o.z1-ex.o.z0:0;
+ cBody.innerHTML=`<h2>${T.n}</h2><div style="color:var(--mute)">${T.pn||''}</div>
+ <dl><dt>Số lượng (${st.bld==='all'?'toàn khu':st.bld})</dt><dd>${c[t]}</dd>${T.a?`<dt>DT thông thủy</dt><dd>${String(T.a).replace('.',',')} m²</dd>`:''}</dl>
+ ${ex?planBlock(tplOf(ex.o,ex.k==='1'&&t==='SH'?'2':ex.k),wm,dm):''}<p class="note">Các căn loại này được tô màu đặc, mặt dựng chuyển sang trong suốt. Mở từng tầng để xem vị trí trên mặt bằng.</p>`;
+ if(ex)bindPv(tplOf(ex.o,ex.k==='1'&&t==='SH'?'2':ex.k),wm,dm);
+ card.style.display='block';
+}
+const hl=new THREE.Mesh(boxG,new THREE.MeshBasicMaterial({color:'#ffcc00',transparent:true,opacity:.35,depthWrite:false}));hl.visible=false;
+const hlE=new THREE.LineSegments(new THREE.EdgesGeometry(boxG),new THREE.LineBasicMaterial({color:'#ff8800'}));hl.add(hlE);
+
+/* ================= GIAO DIỆN ================= */
+const $=id=>document.getElementById(id);
+$('bBld').innerHTML=[['all','Toàn khu'],...BLD.map(d=>[d.name,d.name])].map(([v,t])=>`<button class="b" data-b="${v}">${t}</button>`).join('');
+$('bFl').innerHTML=[['all','Tất cả'],['B1','Hầm'],...['1','2','3','4','5','6','7','8','9'].map(k=>[k,'T'+k]),['R','Mái']].map(([v,t])=>`<button class="b" data-f="${v}">${t}</button>`).join('');
+const totals=countFor(BLD.map(d=>d.name));
+$('bTy').innerHTML=FILTER.map(t=>`<button class="b" data-t="${t}"><span class="sw" style="background:${TYPES[t].c}"></span>${t==='SHOP'?'Shop':t==='CC'?'Công cộng':t}<span class="n">${totals[t]||''}</span></button>`).join('');
+$('bBld').onclick=e=>{const v=e.target.closest('.b')?.dataset.b;if(!v)return;st.bld=v;refresh();focusOn(v)};
+$('bFl').onclick=e=>{const v=e.target.closest('.b')?.dataset.f;if(!v)return;st.fl=v;hl.visible=false;refresh()};
+$('bMode').onclick=e=>{const v=e.target.closest('.b')?.dataset.m;if(!v)return;st.mode=v;if(st.fl==='all'&&v!=='cut')st.fl=v==='explode'?'9':'3';refresh()};
+$('bTy').onclick=e=>{const v=e.target.closest('.b')?.dataset.t;if(!v)return;st.types.has(v)?st.types.delete(v):st.types.add(v);refresh();if(st.types.has(v))showType(v);else card.style.display='none'};
+$('clrT').onclick=e=>{e.preventDefault();st.types.clear();card.style.display='none';refresh()};
+$('oFac').onchange=e=>{st.fac=e.target.checked;refresh()};
+$('bFn').onclick=e=>{const b=e.target.closest('.b');if(!b)return;const k=b.dataset.o;st[k]=!st[k];b.classList.toggle('on',st[k]);refresh()};
+$('oLbl').onchange=e=>{st.lbl=e.target.checked;refresh()};$('oSite').onchange=()=>refresh();
+
+let anim=null;
+function focusOn(v){
+ let tgt,dist;
+ if(v==='all'){tgt=new THREE.Vector3(0,0,0);dist=400}else{const b=buildings.find(x=>x.def.name===v);tgt=b.center.clone();tgt.y=8;dist=b.def.name==='K4'?140:210}
+ const dir=camera.position.clone().sub(controls.target).normalize();
+ anim={t0:performance.now(),fT:controls.target.clone(),fP:camera.position.clone(),tT:tgt,tP:tgt.clone().add(dir.multiplyScalar(dist))};
+}
+
+// chọn căn bằng chuột
+const ray=new THREE.Raycaster(),mp=new THREE.Vector2();let down=null;
+renderer.domElement.addEventListener('pointerdown',e=>{down=[e.clientX,e.clientY]});
+renderer.domElement.addEventListener('pointerup',e=>{
+ if(!down||Math.hypot(e.clientX-down[0],e.clientY-down[1])>5)return;
+ const r=renderer.domElement.getBoundingClientRect();mp.set((e.clientX-r.left)/r.width*2-1,-(e.clientY-r.top)/r.height*2+1);ray.setFromCamera(mp,camera);
+ const objs=[];for(const b of buildings){if(!b.grp.visible)continue;for(const k of LV){const L=b.levels[k];if(!L.g.visible||!L.plate)continue;if(L.plate.visible)objs.push(L.plate);if(L.vol.visible)objs.push(L.vol)}}
+ const hit=ray.intersectObjects(objs,false)[0];
+ if(hit&&hit.instanceId!=null){const im=hit.object;const o=im.userData.items[hit.instanceId];const b=buildings.find(x=>x.grp===im.parent.parent);showItem(b,o,im.userData.k)}
+});
+
+function resize(){const w=view.clientWidth,h=view.clientHeight;renderer.setSize(w,h,false);camera.aspect=w/h;camera.updateProjectionMatrix()}
+addEventListener('resize',resize);resize();
+refresh();
+$('load').remove();
+renderer.setAnimationLoop(()=>{
+ if(anim){const t=Math.min(1,(performance.now()-anim.t0)/900),e=t<.5?2*t*t:1-(-2*t+2)**2/2;controls.target.lerpVectors(anim.fT,anim.tT,e);camera.position.lerpVectors(anim.fP,anim.tP,e);if(t>=1)anim=null}
+ controls.update();renderer.render(scene,camera);placeLabels();
+});
+</script>
+</body>
+</html>
