@@ -1368,6 +1368,57 @@ html,body{margin:0;height:100%;overflow:hidden;background:var(--bg);color:var(--
 #load{position:fixed;inset:0;display:grid;place-items:center;font-size:15px;color:var(--mute);z-index:9}
 #help{position:fixed;left:342px;bottom:12px;font-size:12px;color:var(--mute);background:var(--panel);padding:6px 10px;border-radius:8px;border:1px solid var(--line);z-index:4}
 #tog{display:none}
+
+:root{color-scheme:light!important}
+#ui,#help,#tog{display:none!important}
+#labels .lb.bd{font-size:14px;border-radius:999px;padding:5px 12px;background:#0A4D8C;box-shadow:0 3px 12px rgba(0,0,0,.25)}
+#card{border-radius:18px;border:0;box-shadow:0 10px 40px rgba(0,0,0,.2);top:76px;background:#fff;font-family:inherit}
+#card h2{color:#0A4D8C}
+#kTop{position:fixed;left:12px;right:12px;top:12px;z-index:6;display:flex;gap:8px;align-items:flex-start;pointer-events:none}
+#kTop .ttl{background:rgba(255,255,255,.96);border-radius:14px;padding:9px 14px;box-shadow:0 4px 18px rgba(0,0,0,.12);pointer-events:auto;min-width:0}
+#kTop .ttl b{display:block;font-size:15px;line-height:1.25;color:#0A4D8C}
+#kTop .ttl span{display:block;font-size:12px;color:#5b6670}
+#kTop .sp{flex:1}
+.kb{pointer-events:auto;border:0;cursor:pointer;height:38px;padding:0 13px;border-radius:999px;background:rgba(255,255,255,.96);color:#0A4D8C;font:600 13px/1 inherit;box-shadow:0 4px 18px rgba(0,0,0,.12);display:inline-flex;align-items:center;justify-content:center;gap:6px;white-space:nowrap}
+.kb.on{background:#0A4D8C;color:#fff}
+#kBar{position:fixed;left:50%;transform:translateX(-50%);bottom:max(12px,env(safe-area-inset-bottom));z-index:6;width:min(860px,calc(100% - 20px));background:rgba(255,255,255,.97);border-radius:20px;box-shadow:0 10px 40px rgba(0,0,0,.18);padding:10px 12px;display:grid;gap:8px}
+.krow{display:flex;align-items:center;gap:8px}
+.krow>.lab{flex:none;width:62px;font-size:12px;font-weight:700;color:#5b6670;text-transform:uppercase;letter-spacing:.03em}
+.kseg{flex:1;display:grid;grid-auto-flow:column;grid-auto-columns:1fr;gap:5px}
+.kc{border:1px solid #e2e8f0;background:#fff;color:#334155;height:38px;border-radius:11px;font:600 13px/1.1 inherit;cursor:pointer;padding:0 6px;display:inline-flex;align-items:center;justify-content:center;gap:5px}
+.kc.on{background:#0A4D8C;border-color:#0A4D8C;color:#fff}
+.kc .sw{width:10px;height:10px;border-radius:3px;flex:none}
+.kfl{flex:1;display:flex;gap:6px;align-items:center}
+.kfl .arr{width:40px;height:38px;border-radius:11px;border:0;background:#eef5fc;color:#0A4D8C;font-size:22px;cursor:pointer;flex:none}
+.kfl .arr:disabled{opacity:.35;cursor:default}
+#kFlName{flex:1;height:38px;display:flex;align-items:center;justify-content:center;border-radius:11px;background:#f1f5f9;font-weight:700;font-size:14px;color:#0b1b2b;min-width:0;padding:0 6px;text-align:center;line-height:1.15}
+#kFlName.go{background:#e8f1fb;color:#0A4D8C}
+#kHint{position:fixed;left:50%;transform:translateX(-50%);top:78px;z-index:5;background:rgba(11,27,43,.75);color:#fff;font-size:12.5px;padding:7px 14px;border-radius:14px;transition:opacity .6s;pointer-events:none;text-align:center;max-width:calc(100% - 32px);width:max-content;line-height:1.4}
+#kHint.off{opacity:0}
+#kToast{position:fixed;left:50%;transform:translateX(-50%);z-index:7;background:#0b1b2b;color:#fff;font-size:13px;padding:8px 14px;border-radius:12px;opacity:0;transition:opacity .3s;pointer-events:none;text-align:center;max-width:calc(100% - 32px)}
+#kToast.on{opacity:1}
+#kInfo{position:fixed;right:12px;top:64px;z-index:8;width:320px;max-height:calc(100% - 290px);overflow:auto;background:#fff;border-radius:18px;box-shadow:0 10px 40px rgba(0,0,0,.18);padding:16px;display:none;font-size:13px}
+#kInfo.on{display:block}
+#kInfo h3{font-size:16px;color:#0A4D8C;margin:0 0 4px}
+#kInfo table{width:100%;border-collapse:collapse;margin:8px 0}
+#kInfo td{padding:5px 0;border-bottom:1px dashed #e2e8f0}
+#kInfo td:last-child{text-align:right;font-weight:600}
+#kInfo .sw{display:inline-block;width:10px;height:10px;border-radius:3px;margin-right:6px}
+#kInfo p{color:#5b6670;margin:6px 0}
+#kReg{width:100%;margin-top:8px;height:44px;border:0;border-radius:12px;background:#0A4D8C;color:#fff;font:700 14px/1 inherit;cursor:pointer}
+@media(max-width:760px){
+ #kBar{padding:9px;gap:7px;border-radius:18px}
+ .krow{flex-wrap:wrap;gap:5px}
+ .krow>.lab{display:none}
+ .krow.ty>.lab{display:block;width:100%;font-size:11px}
+ .kc{height:36px;font-size:12px;padding:0 4px}
+ #kTy{grid-auto-flow:row;grid-template-columns:repeat(3,1fr)}
+ #kTop .ttl b{font-size:14px}
+ #kTop .ttl span{font-size:11.5px}
+ #kHint{top:auto;bottom:250px;font-size:12px}
+ #kInfo{left:10px;right:10px;width:auto;max-height:calc(100% - 340px)}
+ #card{left:8px;right:8px;width:auto;top:70px;max-height:calc(100% - 380px)}
+}
 html,body{height:100dvh}
 #ui .top{display:flex;align-items:center;justify-content:space-between;gap:8px;margin:-2px 0 8px}
 .back{font-size:12.5px;color:var(--ink);text-decoration:none;border:1px solid var(--line);border-radius:7px;padding:6px 10px;background:var(--chip);white-space:nowrap}
@@ -1385,6 +1436,7 @@ html,body{height:100dvh}
  .lb.bd{font-size:13px}
 }
 </style>
+<script>document.documentElement.dataset.theme="light"<\/script>
 <div id="view"></div>
 <div id="labels"></div>
 <div id="load">Đang dựng mô hình 3D…</div>
@@ -1426,6 +1478,20 @@ html,body{height:100dvh}
  <p class="note">Lưới trục, bước cột, cao độ tầng, vị trí và mã từng căn lấy theo các bản vẽ KT-A-101…601, KT-B-101…601, TT-02. Bố trí phòng bên trong căn là sơ đồ minh hoạ theo diện tích và bước cột, không thay bản vẽ chi tiết. Bấm vào một căn để xem thông tin.</p>
 </aside>
 
+
+<div id="kTop"><div class="ttl"><b>Chung cư NOXH Lộc An</b><span>4 khối K1–K4 · 9 tầng · 1.111 căn hộ · 114 shop</span></div><span class="sp"></span><button type="button" class="kb" id="kInfoBtn">ⓘ Thông tin</button></div>
+<div id="kHint">Kéo để xoay · cuộn hoặc chụm 2 ngón để phóng to · chạm vào căn để xem chi tiết</div>
+<div id="kToast"></div>
+<aside id="kInfo"><h3>Chung cư NOXH Lộc An</h3><p>4 khối 9 tầng nổi + hầm + tum. Tầng 1–2 là shop thương mại, căn hộ 2 tầng, nhà trẻ và sinh hoạt cộng đồng; tầng 3–9 là căn hộ.</p>
+<table id="kStats"></table>
+<p>Bấm <b>Xem bên trong</b> để mở từng tầng, rồi chạm vào một căn để xem diện tích và sơ đồ căn.</p>
+<button type="button" id="kReg">Đăng ký tư vấn</button>
+<p style="font-size:11px;color:#8a95a0">Mô hình dựng theo hồ sơ thiết kế cơ sở, bố trí nội thất mang tính minh hoạ.</p></aside>
+<div id="kBar">
+ <div class="krow"><span class="lab">Khối</span><div class="kseg" id="kBld"></div></div>
+ <div class="krow"><span class="lab">Tầng</span><div class="kfl"><button type="button" class="kc on" id="kOut">Bên ngoài</button><button type="button" class="arr" id="kDn" aria-label="Tầng dưới">‹</button><span id="kFlName">Xem bên trong</span><button type="button" class="arr" id="kUp" aria-label="Tầng trên">›</button><button type="button" class="kc on" id="kFu">🛋 Nội thất</button></div></div>
+ <div class="krow ty"><span class="lab">Loại căn</span><div class="kseg" id="kTy"></div></div>
+</div>
 <div id="card"><button class="b x" id="cX" aria-label="Đóng">✕</button><div id="cBody"></div></div>
 <div id="help">Kéo chuột trái: xoay · chuột phải: dời · cuộn: thu phóng · bấm vào căn: xem chi tiết</div>
 
@@ -2131,7 +2197,55 @@ renderer.domElement.addEventListener('pointerup',e=>{
  if(hit&&hit.instanceId!=null){const im=hit.object;const o=im.userData.items[hit.instanceId];const b=buildings.find(x=>x.grp===im.parent.parent);showItem(b,o,im.userData.k)}
 });
 
-function resize(){const w=view.clientWidth,h=view.clientHeight;renderer.setSize(w,h,false);camera.aspect=w/h;camera.updateProjectionMatrix()}
+
+/* ===== giao diện khách hàng ===== */
+const KFL=['B1','1','2','3','4','5','6','7','8','9'];
+const KFN={B1:'Tầng hầm (để xe)','1':'Tầng 1 · Shop','2':'Tầng 2 · Shop'};
+const KTY=[['2PN',['A1','A2','A3','A4'],'#3d9970'],['1PN+',['B'],'#2f80ed'],['Studio',['ST'],'#e84393'],['Căn 2 tầng',['SH'],'#c0392b'],['Shop',['SHOP'],'#c9a227']];
+let kTy=null,lastFl='3';
+$('kBld').innerHTML=[['all','Toàn khu'],...BLD.map(d=>[d.name,d.name])].map(([v,t])=>`<button type="button" class="kc" data-b="${v}">${t}</button>`).join('');
+$('kTy').innerHTML=KTY.map((t,i)=>`<button type="button" class="kc" data-i="${i}"><span class="sw" style="background:${t[2]}"></span>${t[0]}</button>`).join('');
+st.mode='cut';
+const kToastEl=$('kToast');let kTT=null;
+function kToast(m){kToastEl.textContent=m;kToastEl.classList.add('on');clearTimeout(kTT);kTT=setTimeout(()=>kToastEl.classList.remove('on'),2600);}
+function kPos(){const b=$('kBar').getBoundingClientRect();kToastEl.style.bottom=(innerHeight-b.top+10)+'px';}
+function kSync(){
+ document.querySelectorAll('#kBld .kc').forEach(e=>e.classList.toggle('on',e.dataset.b===st.bld));
+ document.querySelectorAll('#kTy .kc').forEach(e=>e.classList.toggle('on',+e.dataset.i===kTy));
+ const out=st.fl==='all';$('kOut').classList.toggle('on',out);
+ $('kFlName').classList.toggle('go',out);$('kFlName').textContent=out?'Xem bên trong ›':(KFN[st.fl]||('Tầng '+st.fl));
+ const i=KFL.indexOf(st.fl);$('kDn').disabled=!out&&i<=0;$('kUp').disabled=!out&&i>=KFL.length-1;
+ $('kFu').style.display=out?'none':'';$('kFu').classList.toggle('on',st.fu);$('kFu').textContent='🛋 Nội thất: '+(st.fu?'Bật':'Tắt');
+ const c=countFor(st.bld==='all'?BLD.map(d=>d.name):[st.bld]);
+ const apt=['A1','A2','A3','A4','B','ST','SH'].reduce((s,t)=>s+c[t],0);
+ $('kStats').innerHTML=KTY.map(t=>{const n=t[1].reduce((s,k)=>s+(c[k]||0),0);return n?`<tr><td><span class="sw" style="background:${t[2]}"></span>${t[0]==='Shop'?'Shop thương mại':t[0]==='Căn 2 tầng'?'Căn hộ 2 tầng':'Căn '+t[0]}</td><td>${n}</td></tr>`:''}).join('')+`<tr><td><b>Tổng căn hộ (${st.bld==='all'?'toàn khu':'khối '+st.bld})</b></td><td><b>${apt}</b></td></tr>`;
+}
+function kSetFl(f){
+ st.fl=f;hl.visible=false;card.style.display='none';
+ if(f!=='all'){lastFl=f;controls.autoRotate=false;}
+ refresh();kSync();
+}
+$('kBld').onclick=e=>{const v=e.target.closest('.kc')?.dataset.b;if(!v)return;st.bld=v;card.style.display='none';refresh();focusOn(v);kSync();kHintOff();};
+$('kOut').onclick=()=>kSetFl('all');
+$('kFlName').onclick=()=>{if(st.fl==='all'){kSetFl(lastFl);kToast('Đang xem bên trong '+(KFN[lastFl]||'tầng '+lastFl).toLowerCase()+' · chạm vào căn để xem chi tiết');}};
+$('kFlName').style.cursor='pointer';
+$('kUp').onclick=()=>{const i=KFL.indexOf(st.fl);kSetFl(st.fl==='all'?lastFl:KFL[Math.min(KFL.length-1,i+1)]);};
+$('kDn').onclick=()=>{const i=KFL.indexOf(st.fl);kSetFl(st.fl==='all'?lastFl:KFL[Math.max(0,i-1)]);};
+$('kFu').onclick=()=>{st.fu=!st.fu;refresh();kSync();};
+$('kTy').onclick=e=>{const b=e.target.closest('.kc');if(!b)return;const i=+b.dataset.i;st.types.clear();card.style.display='none';
+ if(kTy===i){kTy=null;}else{kTy=i;KTY[i][1].forEach(t=>st.types.add(t));const c=countFor(st.bld==='all'?BLD.map(d=>d.name):[st.bld]);const n=KTY[i][1].reduce((s,k)=>s+(c[k]||0),0);kToast(`Đã tô màu ${n} ${KTY[i][0]==='Shop'?'shop':KTY[i][0]==='Căn 2 tầng'?'căn hộ 2 tầng':'căn '+KTY[i][0]} · bấm lại để bỏ`);}
+ refresh();kSync();};
+$('kInfoBtn').onclick=()=>{const o=$('kInfo').classList.toggle('on');$('kInfoBtn').classList.toggle('on',o);if(o)card.style.display='none';kHintOff();};
+$('kReg').onclick=()=>{try{parent.postMessage({type:'reg3d',apt:''},'*');}catch(e){}};
+if(window.top===window)$('kReg').style.display='none';
+function kHintOff(){$('kHint').classList.add('off');}
+setTimeout(kHintOff,6500);
+controls.autoRotate=true;controls.autoRotateSpeed=0.6;
+controls.addEventListener('start',()=>{controls.autoRotate=false;kHintOff();});
+card.addEventListener('pointerdown',e=>e.stopPropagation());
+new MutationObserver(()=>{if(card.style.display==='block'){$('kInfo').classList.remove('on');$('kInfoBtn').classList.remove('on');}}).observe(card,{attributes:true,attributeFilter:['style']});
+kSync();
+function resize(){const w=view.clientWidth,h=view.clientHeight;renderer.setSize(w,h,false);camera.aspect=w/h;const bt=$('kBar').getBoundingClientRect().top,tp=$('kTop').getBoundingClientRect().bottom,oy=Math.round(((h-bt)-tp)/2);if(oy>0)camera.setViewOffset(w,h,0,oy,w,h);else camera.clearViewOffset();camera.updateProjectionMatrix();kPos()}
 addEventListener('resize',resize);resize();
 refresh();
 $('load').remove();
@@ -2229,6 +2343,8 @@ html,body{height:100%!important;overflow:hidden!important}
 .sbtn{pointer-events:auto;border:0;cursor:pointer;height:38px;padding:0 13px;border-radius:999px;background:rgba(255,255,255,.95);color:#0A4D8C;font:600 13px/1 inherit;box-shadow:0 4px 18px rgba(0,0,0,.12);display:inline-flex;align-items:center;gap:6px;white-space:nowrap}
 .sbtn.on{background:#0A4D8C;color:#fff}
 #sTop .sp{flex:1}
+.sR{display:flex;gap:8px;flex:none}
+#sFurn{min-width:132px;justify-content:center}
 #sLabels{position:absolute;inset:0;pointer-events:none;z-index:3;overflow:hidden}
 .rl{position:absolute;transform:translate(-50%,-50%);pointer-events:auto;cursor:pointer;border:0;background:rgba(255,255,255,.95);color:#0b1b2b;font:600 12px/1.2 inherit;padding:5px 10px;border-radius:999px;box-shadow:0 3px 12px rgba(0,0,0,.18);white-space:nowrap;text-align:center;transition:transform .15s}
 .rl small{display:block;font-weight:500;font-size:10.5px;color:#0A4D8C}
@@ -2260,8 +2376,11 @@ html,body{height:100%!important;overflow:hidden!important}
 @media(max-width:760px){
  .schips{grid-template-columns:repeat(4,1fr)}
  .schip{height:38px;font-size:12px}
- #sInfo{left:10px;right:10px;width:auto;top:70px;max-height:calc(100% - 250px)}
+ #sInfo{left:10px;right:10px;width:auto;top:104px;max-height:calc(100% - 290px)}
  #sTop .ttl b{font-size:14px}
+ .sR{flex-direction:column;align-items:stretch;gap:6px}
+ #sTop .ttl span{font-size:11.5px}
+ #sFurn{min-width:0}
  #sHint{top:auto;bottom:172px;font-size:12px;white-space:normal;text-align:center;width:max-content;max-width:calc(100% - 32px);line-height:1.4;border-radius:14px}
  .rl{font-size:11px;padding:4px 8px}
 }
@@ -2312,14 +2431,14 @@ html,body{height:100%!important;overflow:hidden!important}
   <div id="hud"><span id="hudA">Tổng thể 3D</span><span id="hudB"></span></div>
   <div id="load">Đang tải thư viện 3D…</div>
   <div id="toast"></div>
-  <div id="sTop"><div class="ttl"><b>Căn hộ 2 phòng ngủ · A2</b><span>51,6 m² · 2 phòng ngủ · 1 WC · lô gia</span></div><span class="sp"></span><button type="button" class="sbtn" id="sInfoBtn">ⓘ Thông tin</button></div>
+  <div id="sTop"><div class="ttl"><b>Căn hộ 2 phòng ngủ · A2</b><span>51,6 m² · 2 phòng ngủ · 1 WC · lô gia</span></div><span class="sp"></span><div class="sR"><button type="button" class="sbtn on" id="sFurn">🛋 Nội thất: Bật</button><button type="button" class="sbtn" id="sInfoBtn">ⓘ Thông tin</button></div></div>
   <div id="sFade"></div>
   <div id="sHint">Kéo để xoay · cuộn hoặc chụm 2 ngón để phóng to · chạm tên phòng để vào xem</div>
   <aside id="sInfo">
     <h3>Căn hộ 2 phòng ngủ · A2</h3><p class="s">51,6 m² · 2 phòng ngủ · 1 WC · lô gia</p>
     <table><tr><td>Phòng khách</td><td>9,2 m²</td></tr><tr><td>Bếp + ăn</td><td>9,8 m²</td></tr><tr><td>Phòng ngủ 1</td><td>11,8 m²</td></tr><tr><td>Phòng ngủ 2</td><td>11,6 m²</td></tr><tr><td>WC</td><td>3,8 m²</td></tr><tr><td>Lô gia</td><td>2,3 m²</td></tr></table>
     <ul><li>Phòng khách liền bếp, cửa kính lớn ra lô gia</li><li>2 phòng ngủ tách biệt, đều có cửa sổ</li><li>Bếp chữ I dọc tường, bàn ăn 4 chỗ</li><li>WC có vách tắm kính</li></ul>
-    <div class="tg"><button type="button" class="sbtn on" id="sFurn">🛋 Nội thất</button><button type="button" class="sbtn" id="sNight">🌙 Buổi tối</button></div>
+    <div class="tg"><button type="button" class="sbtn" id="sNight">🌙 Xem buổi tối</button></div>
     <button type="button" id="sReg">Đăng ký tư vấn căn này</button>
     <p class="note2">Diện tích căn theo hồ sơ thiết kế cơ sở. Diện tích từng phòng là ước tính theo mô hình, nội thất mang tính minh hoạ.</p>
   </aside>
@@ -2642,7 +2761,7 @@ cv.addEventListener('pointerdown',()=>{stopAuto();$('sHint').classList.add('off'
 controls.autoRotateSpeed=0.9;controls.addEventListener('start',()=>{controls.autoRotate=false;$('sHint').classList.add('off');});
 setTimeout(()=>$('sHint').classList.add('off'),6000);
 $('sInfoBtn').onclick=()=>{$('sHint').classList.add('off');const o=$('sInfo').classList.toggle('on');$('sInfoBtn').classList.toggle('on',o);};
-$('sFurn').onclick=()=>{$('furn').checked=!$('furn').checked;$('sFurn').classList.toggle('on',$('furn').checked);vis();};
+$('sFurn').onclick=()=>{const f=$('furn').checked=!$('furn').checked;$('sFurn').classList.toggle('on',f);$('sFurn').textContent='🛋 Nội thất: '+(f?'Bật':'Tắt');vis();};
 $('sNight').onclick=()=>{night=!night;$('sNight').classList.toggle('on',night);lamps.forEach(l=>l.intensity=night?38:20);sun.intensity=night?0.12:2.6;scene.background.set(night?0x18202b:0xdfe7ed);renderer.toneMappingExposure=night?0.95:1;dirty=true;};
 $('sReg').onclick=()=>{try{parent.postMessage({type:'reg3d',apt:REG},'*');}catch(e){}};
 if(window.top===window)$('sReg').style.display='none';
@@ -2732,6 +2851,8 @@ html,body{height:100%!important;overflow:hidden!important}
 .sbtn{pointer-events:auto;border:0;cursor:pointer;height:38px;padding:0 13px;border-radius:999px;background:rgba(255,255,255,.95);color:#0A4D8C;font:600 13px/1 inherit;box-shadow:0 4px 18px rgba(0,0,0,.12);display:inline-flex;align-items:center;gap:6px;white-space:nowrap}
 .sbtn.on{background:#0A4D8C;color:#fff}
 #sTop .sp{flex:1}
+.sR{display:flex;gap:8px;flex:none}
+#sFurn{min-width:132px;justify-content:center}
 #sLabels{position:absolute;inset:0;pointer-events:none;z-index:3;overflow:hidden}
 .rl{position:absolute;transform:translate(-50%,-50%);pointer-events:auto;cursor:pointer;border:0;background:rgba(255,255,255,.95);color:#0b1b2b;font:600 12px/1.2 inherit;padding:5px 10px;border-radius:999px;box-shadow:0 3px 12px rgba(0,0,0,.18);white-space:nowrap;text-align:center;transition:transform .15s}
 .rl small{display:block;font-weight:500;font-size:10.5px;color:#0A4D8C}
@@ -2763,8 +2884,11 @@ html,body{height:100%!important;overflow:hidden!important}
 @media(max-width:760px){
  .schips{grid-template-columns:repeat(4,1fr)}
  .schip{height:38px;font-size:12px}
- #sInfo{left:10px;right:10px;width:auto;top:70px;max-height:calc(100% - 250px)}
+ #sInfo{left:10px;right:10px;width:auto;top:104px;max-height:calc(100% - 290px)}
  #sTop .ttl b{font-size:14px}
+ .sR{flex-direction:column;align-items:stretch;gap:6px}
+ #sTop .ttl span{font-size:11.5px}
+ #sFurn{min-width:0}
  #sHint{top:auto;bottom:172px;font-size:12px;white-space:normal;text-align:center;width:max-content;max-width:calc(100% - 32px);line-height:1.4;border-radius:14px}
  .rl{font-size:11px;padding:4px 8px}
 }
@@ -2815,14 +2939,14 @@ html,body{height:100%!important;overflow:hidden!important}
   <div id="hud"><span id="hudA">Tổng thể 3D</span><span id="hudB"></span></div>
   <div id="load">Đang tải thư viện 3D…</div>
   <div id="toast"></div>
-  <div id="sTop"><div class="ttl"><b>Căn hộ 1 phòng ngủ + · B</b><span>41 m² · 1 phòng ngủ + phòng đa năng · 1 WC · lô gia</span></div><span class="sp"></span><button type="button" class="sbtn" id="sInfoBtn">ⓘ Thông tin</button></div>
+  <div id="sTop"><div class="ttl"><b>Căn hộ 1 phòng ngủ + · B</b><span>41 m² · 1 phòng ngủ + phòng đa năng · 1 WC · lô gia</span></div><span class="sp"></span><div class="sR"><button type="button" class="sbtn on" id="sFurn">🛋 Nội thất: Bật</button><button type="button" class="sbtn" id="sInfoBtn">ⓘ Thông tin</button></div></div>
   <div id="sFade"></div>
   <div id="sHint">Kéo để xoay · cuộn hoặc chụm 2 ngón để phóng to · chạm tên phòng để vào xem</div>
   <aside id="sInfo">
     <h3>Căn hộ 1 phòng ngủ + · B</h3><p class="s">41 m² · 1 phòng ngủ + phòng đa năng · 1 WC · lô gia</p>
     <table><tr><td>Phòng khách</td><td>≈ 6 m²</td></tr><tr><td>Bếp + ăn</td><td>≈ 10 m²</td></tr><tr><td>Phòng ngủ</td><td>9,4 m²</td></tr><tr><td>Phòng đa năng</td><td>6,2 m²</td></tr><tr><td>WC</td><td>3,2 m²</td></tr><tr><td>Lô gia</td><td>1,9 m²</td></tr></table>
     <ul><li>Phòng đa năng: làm việc hoặc ngủ khách</li><li>Khách, bàn ăn và bếp chữ L liên thông</li><li>Phòng ngủ có cửa sổ và tủ áo</li><li>Lô gia riêng đặt cục nóng điều hoà</li></ul>
-    <div class="tg"><button type="button" class="sbtn on" id="sFurn">🛋 Nội thất</button><button type="button" class="sbtn" id="sNight">🌙 Buổi tối</button></div>
+    <div class="tg"><button type="button" class="sbtn" id="sNight">🌙 Xem buổi tối</button></div>
     <button type="button" id="sReg">Đăng ký tư vấn căn này</button>
     <p class="note2">Diện tích căn theo hồ sơ thiết kế cơ sở. Diện tích từng phòng là ước tính theo mô hình, nội thất mang tính minh hoạ.</p>
   </aside>
@@ -3141,7 +3265,7 @@ cv.addEventListener('pointerdown',()=>{stopAuto();$('sHint').classList.add('off'
 controls.autoRotateSpeed=0.9;controls.addEventListener('start',()=>{controls.autoRotate=false;$('sHint').classList.add('off');});
 setTimeout(()=>$('sHint').classList.add('off'),6000);
 $('sInfoBtn').onclick=()=>{$('sHint').classList.add('off');const o=$('sInfo').classList.toggle('on');$('sInfoBtn').classList.toggle('on',o);};
-$('sFurn').onclick=()=>{$('furn').checked=!$('furn').checked;$('sFurn').classList.toggle('on',$('furn').checked);vis();};
+$('sFurn').onclick=()=>{const f=$('furn').checked=!$('furn').checked;$('sFurn').classList.toggle('on',f);$('sFurn').textContent='🛋 Nội thất: '+(f?'Bật':'Tắt');vis();};
 $('sNight').onclick=()=>{night=!night;$('sNight').classList.toggle('on',night);lamps.forEach(l=>l.intensity=night?38:20);sun.intensity=night?0.12:2.6;scene.background.set(night?0x18202b:0xdfe7ed);renderer.toneMappingExposure=night?0.95:1;dirty=true;};
 $('sReg').onclick=()=>{try{parent.postMessage({type:'reg3d',apt:REG},'*');}catch(e){}};
 if(window.top===window)$('sReg').style.display='none';
