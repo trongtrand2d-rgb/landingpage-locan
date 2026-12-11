@@ -463,8 +463,9 @@ ul{list-style:none}
  .th span{font-size:.6rem;padding:12px 3px 4px}
  .info{padding:22px 18px}
  .info h3{font-size:1.3rem}
- .tabs{justify-content:flex-start;border-radius:16px;width:100%}
- .tab{padding:9px 14px;font-size:.85rem}
+ .tabs{display:grid;grid-template-columns:1fr 1fr;grid-auto-rows:1fr;gap:6px;border-radius:18px;width:100%;overflow:visible;padding:6px}
+ .tab{justify-content:center;text-align:center;white-space:normal;line-height:1.25;padding:11px 8px;font-size:.84rem;border-radius:12px}
+ .tab .ic{width:1em;height:1em}
  .map{min-height:340px}
  .ct{padding:44px 20px;border-radius:22px}
  .totop{bottom:88px;right:14px}
@@ -710,26 +711,6 @@ ul{list-style:none}
   </div>
 </section>
 
-<section class="sec lazy" id="news">
-  <div class="wrap">
-    <div class="head rv"><span class="eb"><span data-i18n="newsEyebrow">Tin tức & Pháp lý</span></span><h2 class="h2" data-i18n="newsH2">Cập Nhật Thị Trường</h2></div>
-    <div class="news">
-<article class="nw rv">
-  <img src="images/news1.png" alt="Hướng dẫn quy trình chuẩn bị hồ sơ đăng ký NOXH Lộc An" width="1000" height="625" loading="lazy" decoding="async" onerror="this.onerror=null;this.src='IMAGES-WEB/md/loi-di-bo-cong-vien.webp'">
-  <div class="nw-b"><div class="nw-d" data-i18n="news1Date">24/06/2026 — PHÁP LÝ</div><h3><a href="tin-tuc-1.html" data-i18n="news1Title">Hướng dẫn quy trình chuẩn bị hồ sơ đăng ký NOXH Lộc An</a></h3><p data-i18n="news1Desc">Chi tiết các bước thẩm định thu nhập và điều kiện đối tượng theo quy định hiện hành.</p><a href="tin-tuc-1.html" class="go"><span data-i18n="newsViewMore">Xem chi tiết</span><svg class="ic" aria-hidden="true"><use href="#i-arrow"/></svg></a></div>
-</article>
-<article class="nw rv">
-  <img src="images/news2.png" alt="Hạ tầng Long Thành: Đòn bẩy đô thị công nghiệp mới" width="1000" height="625" loading="lazy" decoding="async" onerror="this.onerror=null;this.src='IMAGES-WEB/md/truc-duong-noi-khu.webp'">
-  <div class="nw-b"><div class="nw-d" data-i18n="news2Date">18/06/2026 — ĐÔ THỊ</div><h3><a href="tin-tuc-2.html" data-i18n="news2Title">Hạ tầng Long Thành: Đòn bẩy đô thị công nghiệp mới</a></h3><p data-i18n="news2Desc">Tầm ảnh hưởng của Sân bay Long Thành và các tuyến cao tốc đến xu hướng an cư.</p><a href="tin-tuc-2.html" class="go"><span data-i18n="newsViewMore">Xem chi tiết</span><svg class="ic" aria-hidden="true"><use href="#i-arrow"/></svg></a></div>
-</article>
-<article class="nw rv">
-  <img src="images/news3.png" alt="Xu hướng thiết kế căn hộ xanh tối ưu không gian" width="1000" height="625" loading="lazy" decoding="async" onerror="this.onerror=null;this.src='IMAGES-WEB/md/can-2pn-phong-khach.webp'">
-  <div class="nw-b"><div class="nw-d" data-i18n="news3Date">10/06/2026 — THIẾT KẾ</div><h3><a href="tin-tuc-3.html" data-i18n="news3Title">Xu hướng thiết kế căn hộ xanh tối ưu không gian</a></h3><p data-i18n="news3Desc">Giải pháp lấy sáng tự nhiên, đáp ứng tiêu chí căn hộ giá tốt nhưng chất lượng sống cao.</p><a href="tin-tuc-3.html" class="go"><span data-i18n="newsViewMore">Xem chi tiết</span><svg class="ic" aria-hidden="true"><use href="#i-arrow"/></svg></a></div>
-</article>
-    </div>
-  </div>
-</section>
-
 <section class="sec alt lazy" id="faq">
   <div class="wrap">
     <div class="head c rv"><span class="eb"><span data-i18n="faqEyebrow">Giải đáp thông tin</span></span><h2 class="h2" data-i18n="faqH2">Câu Hỏi Thường Gặp Về Dự Án</h2></div>
@@ -761,7 +742,7 @@ ul{list-style:none}
   <div class="wrap">
     <div class="ft-top">
       <a href="#top" class="logo"><span class="logo-m"><svg class="ic" aria-hidden="true"><use href="#i-leaf"/></svg></span><span><b>LỘC AN</b><small data-i18n="logoSub">Đô Thị Sống Xanh</small></span></a>
-      <nav class="ft-links" aria-label="Liên kết"><a href="#" data-reg data-i18n="footReg">Đăng ký tư vấn</a><a href="#overview" data-i18n="navOverview">Tổng quan</a><a href="#project-video" data-i18n="navVideo">Phối cảnh</a><a href="#amenities" data-i18n="navAmenities">Tiện ích xanh</a><a href="#units" data-i18n="navUnits">Mặt bằng</a><a href="#mo-hinh-3d" data-i18n="nav3D">Mô hình 3D</a><a href="#location" data-i18n="navLocation">Vị trí</a><a href="#faq" data-i18n="navFaq">Hỏi đáp</a><a href="#news" data-i18n="navNews">Tin tức</a></nav>
+      <nav class="ft-links" aria-label="Liên kết"><a href="#" data-reg data-i18n="footReg">Đăng ký tư vấn</a><a href="#overview" data-i18n="navOverview">Tổng quan</a><a href="#project-video" data-i18n="navVideo">Phối cảnh</a><a href="#amenities" data-i18n="navAmenities">Tiện ích xanh</a><a href="#units" data-i18n="navUnits">Mặt bằng</a><a href="#mo-hinh-3d" data-i18n="nav3D">Mô hình 3D</a><a href="#location" data-i18n="navLocation">Vị trí</a><a href="#faq" data-i18n="navFaq">Hỏi đáp</a></nav>
     </div>
     <div class="disclaimer" data-i18n="disclaimer"><strong>Thông cáo pháp lý:</strong> Trang thông tin này được xây dựng nhằm mục đích giới thiệu định hướng quy hoạch và tiếp nhận nhu cầu đăng ký tư vấn điều kiện hưởng chính sách Nhà ở xã hội từ người dân. Trang web hoàn toàn không phải là sàn giao dịch, không thực hiện hành vi chào bán, nhận cọc, giữ chỗ hoặc huy động vốn dưới mọi hình thức đối với các bất động sản chưa đủ điều kiện theo quy định của Luật Nhà ở và pháp luật kinh doanh bất động sản hiện hành.</div>
     <p class="copy">© 2026 noxhlocan.com</p>
@@ -830,7 +811,6 @@ ul{list-style:none}
       navAmenities: "Tiện ích xanh",
       navUnits: "Mặt bằng",
       navLocation: "Vị trí",
-      navNews: "Tin tức",
       navFaq: "Hỏi đáp",
       btnConsult: "Đăng Ký Tư Vấn",
       floatRegBtn: "ĐĂNG KÝ TƯ VẤN",
@@ -953,18 +933,6 @@ ul{list-style:none}
       loc4Title: "Tiện ích hiện hữu", loc4Desc: "Bán kính 3km có đủ trường học các cấp, chợ truyền thống, trạm y tế.",
       locOverlay: "Trung tâm Long Thành — Đồng Nai",
       locBadgeMap: "<i class=\"fa-solid fa-route\"></i> Sơ Đồ Liên Kết Vùng Dự Án Lộc An",
-      newsEyebrow: "Tin tức & Pháp lý",
-      newsH2: "Cập Nhật Thị Trường",
-      news1Date: "24/06/2026 — PHÁP LÝ",
-      news1Title: "Hướng dẫn quy trình chuẩn bị hồ sơ đăng ký NOXH Lộc An",
-      news1Desc: "Chi tiết các bước thẩm định thu nhập và điều kiện đối tượng theo quy định hiện hành.",
-      news2Date: "18/06/2026 — ĐÔ THỊ",
-      news2Title: "Hạ tầng Long Thành: Đòn bẩy đô thị công nghiệp mới",
-      news2Desc: "Tầm ảnh hưởng của Sân bay Long Thành và các tuyến cao tốc đến xu hướng an cư.",
-      news3Date: "10/06/2026 — THIẾT KẾ",
-      news3Title: "Xu hướng thiết kế căn hộ xanh tối ưu không gian",
-      news3Desc: "Giải pháp lấy sáng tự nhiên, đáp ứng tiêu chí căn hộ giá tốt nhưng chất lượng sống cao.",
-      newsViewMore: "Xem chi tiết",
       faqEyebrow: "Giải đáp thông tin",
       faqH2: "Câu Hỏi Thường Gặp Về Dự Án",
       faq1Q: "1. Dự án Nhà ở xã hội Lộc An ở đâu và có quy mô như thế nào?",
@@ -1019,7 +987,6 @@ ul{list-style:none}
       navAmenities: "Amenities",
       navUnits: "Floor Plans",
       navLocation: "Location",
-      navNews: "News",
       navFaq: "FAQ",
       btnConsult: "Advisory Registration",
       floatRegBtn: "ADVISORY REGISTRATION",
@@ -1142,18 +1109,6 @@ ul{list-style:none}
       loc4Title: "Existing Amenities", loc4Desc: "Schools of all grades, traditional markets, and health clinics within 3km.",
       locOverlay: "Central Long Thanh — Dong Nai",
       locBadgeMap: "<i class=\"fa-solid fa-route\"></i> Regional Connectivity Map",
-      newsEyebrow: "News & Legal Guides",
-      newsH2: "Market Updates",
-      news1Date: "24/06/2026 — LEGAL",
-      news1Title: "Step-by-step guide to Social Housing application in Loc An",
-      news1Desc: "Comprehensive criteria for income verification and beneficiary eligibility under prevailing decrees.",
-      news2Date: "18/06/2026 — URBAN",
-      news2Title: "Long Thanh Infrastructure: Leverage for new industrial urbanism",
-      news2Desc: "How the mega airport and expressway networks redefine suburban housing trends.",
-      news3Date: "10/06/2026 — ARCHITECTURE",
-      news3Title: "Eco-apartment design trends: Space optimization & natural light",
-      news3Desc: "Sustainable design solutions offering premium lifestyle quality at affordable costs.",
-      newsViewMore: "Read more",
       faqEyebrow: "Information & FAQ",
       faqH2: "Frequently Asked Questions",
       faq1Q: "1. Where is Loc An Social Housing and how large is it?",
@@ -1343,7 +1298,7 @@ ul{list-style:none}
   }
   $$('[data-3d]').forEach(b => b.addEventListener('click', e => { e.preventDefault(); open3D(b.dataset['3d']); }));
   addEventListener('popstate', () => close3D(true));
-  addEventListener('message', e => { if (e.data === 'close3d') close3D(); });
+  addEventListener('message', e => { if (e.data === 'close3d') close3D(); if (e.data && e.data.type === 'reg3d') { close3D(); openRegModal(); const sel = $('#reg_product_type'); if ([...sel.options].some(o => o.value === e.data.apt)) sel.value = e.data.apt; } });
 
   /* đóng bằng nút ✕ / Esc / phím mũi tên */
   $$('[data-close]').forEach(b => b.onclick = () => { closeRegModal(); closeLb(); close3D(); });
@@ -2199,7 +2154,7 @@ renderer.setAnimationLoop(()=>{
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Căn hộ A2 3D</title>
+<title>Căn hộ 2 phòng ngủ · A2 – 3D</title>
 <meta name="claude:search" content="Mô hình 3D tương tác của căn hộ A2, 2 phòng ngủ 51,6 m² với bếp dọc tường, dựng theo mặt bằng 7000 × 8000 mm, có đầy đủ nội thất. Người dùng chọn các góc máy đặt sẵn ở tầm mắt, chỉnh tiêu cự, chiều cao và dịch ống kính để giữ đường đứng thẳng, rồi chụp ảnh PNG hoặc tải gói GLB, OBJ và script camera Blender để render. Giao diện như một tờ bản vẽ kiến trúc với khung nhìn 3D lớn và dải điều khiển bên cạnh.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;700&display=swap" rel="stylesheet">
@@ -2260,6 +2215,56 @@ select{font:inherit;font-size:16px;padding:8px;border:1px solid var(--line);bord
 #pad button.sm{font-size:12px}
 #pad button:active{background:rgba(168,109,53,.92)}
 @media(max-width:760px){html,body{height:auto;overflow:auto}#app{grid-template-columns:1fr;height:auto}#stage{order:1;height:58svh;min-height:300px}#panel{order:2;border-right:0;overflow:visible;padding:16px}#hud span:last-child{display:none}}
+
+/* ===== giao diện đơn giản cho khách ===== */
+html,body{height:100%!important;overflow:hidden!important}
+#app{display:block!important;height:100%!important}
+#panel,#hud,#pad,#back{display:none!important}
+#stage{position:fixed!important;inset:0!important;height:auto!important;min-height:0!important;background:linear-gradient(180deg,#e9eff4,#dfe7ed)!important}
+#frame{box-shadow:none!important}
+#sTop{position:absolute;left:12px;right:12px;top:12px;z-index:6;display:flex;gap:8px;align-items:flex-start;pointer-events:none}
+#sTop .ttl{background:rgba(255,255,255,.95);border-radius:14px;padding:9px 14px;box-shadow:0 4px 18px rgba(0,0,0,.12);pointer-events:auto;min-width:0}
+#sTop .ttl b{display:block;font-size:15px;line-height:1.25;color:#0A4D8C}
+#sTop .ttl span{display:block;font-size:12px;color:#5b6670}
+.sbtn{pointer-events:auto;border:0;cursor:pointer;height:38px;padding:0 13px;border-radius:999px;background:rgba(255,255,255,.95);color:#0A4D8C;font:600 13px/1 inherit;box-shadow:0 4px 18px rgba(0,0,0,.12);display:inline-flex;align-items:center;gap:6px;white-space:nowrap}
+.sbtn.on{background:#0A4D8C;color:#fff}
+#sTop .sp{flex:1}
+#sLabels{position:absolute;inset:0;pointer-events:none;z-index:3;overflow:hidden}
+.rl{position:absolute;transform:translate(-50%,-50%);pointer-events:auto;cursor:pointer;border:0;background:rgba(255,255,255,.95);color:#0b1b2b;font:600 12px/1.2 inherit;padding:5px 10px;border-radius:999px;box-shadow:0 3px 12px rgba(0,0,0,.18);white-space:nowrap;text-align:center;transition:transform .15s}
+.rl small{display:block;font-weight:500;font-size:10.5px;color:#0A4D8C}
+.rl:hover{transform:translate(-50%,-50%) scale(1.06)}
+#sFade{position:absolute;inset:0;z-index:4;background:#dfe7ed;opacity:0;pointer-events:none;transition:opacity .22s}
+#sFade.on{opacity:1}
+#sHint{position:absolute;left:50%;top:76px;transform:translateX(-50%);z-index:5;background:rgba(11,27,43,.72);color:#fff;font-size:12.5px;padding:7px 14px;border-radius:999px;white-space:nowrap;transition:opacity .6s;pointer-events:none}
+#sHint.off{opacity:0}
+#sBar{position:absolute;left:50%;transform:translateX(-50%);bottom:max(12px,env(safe-area-inset-bottom));z-index:6;width:min(920px,calc(100% - 20px));background:rgba(255,255,255,.97);border-radius:20px;box-shadow:0 10px 40px rgba(0,0,0,.18);padding:10px}
+.snav{display:flex;align-items:center;gap:8px;margin-bottom:8px}
+.snav .arr{width:40px;height:40px;border-radius:12px;border:0;background:#eef5fc;color:#0A4D8C;font-size:22px;line-height:1;cursor:pointer;flex:none}
+.snav #sCur{flex:1;text-align:center;font-weight:700;font-size:15px;color:#0b1b2b}
+.schips{display:grid;grid-template-columns:repeat(8,1fr);gap:6px}
+.schip{border:1px solid #e2e8f0;background:#fff;color:#334155;height:40px;border-radius:12px;font:600 12.5px/1.15 inherit;cursor:pointer;padding:0 6px}
+.schip.on{background:#0A4D8C;border-color:#0A4D8C;color:#fff}
+#sInfo{position:absolute;right:12px;top:64px;z-index:7;width:310px;max-height:calc(100% - 230px);overflow:auto;background:#fff;border-radius:18px;box-shadow:0 10px 40px rgba(0,0,0,.18);padding:16px 16px 14px;display:none}
+#sInfo.on{display:block}
+#sInfo h3{font-size:16px;color:#0A4D8C;margin:0 0 2px}
+#sInfo .s{font-size:12.5px;color:#5b6670;margin:0 0 10px}
+#sInfo table{width:100%;border-collapse:collapse;font-size:13px}
+#sInfo td{padding:6px 0;border-bottom:1px dashed #e2e8f0}
+#sInfo td:last-child{text-align:right;font-weight:600}
+#sInfo ul{margin:10px 0 0;padding-left:18px;font-size:13px;color:#334155}
+#sInfo li{margin:3px 0}
+#sInfo .tg{display:flex;gap:6px;margin-top:12px}
+#sInfo .tg .sbtn{box-shadow:none;border:1px solid #e2e8f0;flex:1;justify-content:center}
+#sInfo .note2{font-size:11px;color:#8a95a0;margin:10px 0 0}
+#sReg{width:100%;margin-top:12px;height:44px;border:0;border-radius:12px;background:#0A4D8C;color:#fff;font:700 14px/1 inherit;cursor:pointer}
+@media(max-width:760px){
+ .schips{grid-template-columns:repeat(4,1fr)}
+ .schip{height:38px;font-size:12px}
+ #sInfo{left:10px;right:10px;width:auto;top:70px;max-height:calc(100% - 250px)}
+ #sTop .ttl b{font-size:14px}
+ #sHint{top:auto;bottom:172px;font-size:12px;white-space:normal;text-align:center;width:max-content;max-width:calc(100% - 32px);line-height:1.4;border-radius:14px}
+ .rl{font-size:11px;padding:4px 8px}
+}
 </style>
 <div id="app">
 <aside id="panel">
@@ -2307,6 +2312,21 @@ select{font:inherit;font-size:16px;padding:8px;border:1px solid var(--line);bord
   <div id="hud"><span id="hudA">Tổng thể 3D</span><span id="hudB"></span></div>
   <div id="load">Đang tải thư viện 3D…</div>
   <div id="toast"></div>
+  <div id="sTop"><div class="ttl"><b>Căn hộ 2 phòng ngủ · A2</b><span>51,6 m² · 2 phòng ngủ · 1 WC · lô gia</span></div><span class="sp"></span><button type="button" class="sbtn" id="sInfoBtn">ⓘ Thông tin</button></div>
+  <div id="sFade"></div>
+  <div id="sHint">Kéo để xoay · cuộn hoặc chụm 2 ngón để phóng to · chạm tên phòng để vào xem</div>
+  <aside id="sInfo">
+    <h3>Căn hộ 2 phòng ngủ · A2</h3><p class="s">51,6 m² · 2 phòng ngủ · 1 WC · lô gia</p>
+    <table><tr><td>Phòng khách</td><td>9,2 m²</td></tr><tr><td>Bếp + ăn</td><td>9,8 m²</td></tr><tr><td>Phòng ngủ 1</td><td>11,8 m²</td></tr><tr><td>Phòng ngủ 2</td><td>11,6 m²</td></tr><tr><td>WC</td><td>3,8 m²</td></tr><tr><td>Lô gia</td><td>2,3 m²</td></tr></table>
+    <ul><li>Phòng khách liền bếp, cửa kính lớn ra lô gia</li><li>2 phòng ngủ tách biệt, đều có cửa sổ</li><li>Bếp chữ I dọc tường, bàn ăn 4 chỗ</li><li>WC có vách tắm kính</li></ul>
+    <div class="tg"><button type="button" class="sbtn on" id="sFurn">🛋 Nội thất</button><button type="button" class="sbtn" id="sNight">🌙 Buổi tối</button></div>
+    <button type="button" id="sReg">Đăng ký tư vấn căn này</button>
+    <p class="note2">Diện tích căn theo hồ sơ thiết kế cơ sở. Diện tích từng phòng là ước tính theo mô hình, nội thất mang tính minh hoạ.</p>
+  </aside>
+  <div id="sBar">
+    <div class="snav"><button type="button" class="arr" id="sPrev" aria-label="Phòng trước">‹</button><span id="sCur">Tổng thể 3D</span><button type="button" class="arr" id="sNext" aria-label="Phòng sau">›</button><button type="button" class="sbtn" id="sAuto">▶ Tham quan</button></div>
+    <div class="schips"><button type="button" class="schip" data-v="0">Tổng thể 3D</button><button type="button" class="schip" data-v="1">Mặt bằng</button><button type="button" class="schip" data-v="2">Phòng khách</button><button type="button" class="schip" data-v="3">Bếp & bàn ăn</button><button type="button" class="schip" data-v="4">Phòng ngủ 1</button><button type="button" class="schip" data-v="5">Phòng ngủ 2</button><button type="button" class="schip" data-v="6">Phòng tắm</button><button type="button" class="schip" data-v="7">Lô gia</button></div>
+  </div>
 </main>
 </div>
 
@@ -2526,13 +2546,13 @@ let mode='orbit',cur=null,dirty=true,cw=600,ch=400;
 const vfov=(f,a)=>2*Math.atan(18/a/f)*180/PI;
 const lock=()=>$('lock').checked;
 function dirOf(s,usePitch=!lock()){const p=usePitch?s.pitch:0;return[Math.sin(s.yaw)*Math.cos(p),Math.sin(p),Math.cos(s.yaw)*Math.cos(p)];}
-function applyCam(w,h,cam=camera){cam.aspect=w/h;if(mode==='shot'){const s=st[cur],d=dirOf(s);cam.fov=vfov(s.f,w/h);cam.position.fromArray(s.pos);cam.up.set(0,1,0);cam.lookAt(s.pos[0]+d[0],s.pos[1]+d[1],s.pos[2]+d[2]);if(s.shift)cam.setViewOffset(w,h,0,-s.shift*h,w,h);else cam.clearViewOffset();}else{cam.fov=45;cam.clearViewOffset();}cam.updateProjectionMatrix();}
+function applyCam(w,h,cam=camera){cam.aspect=w/h;if(mode==='shot'){const s=st[cur],d=dirOf(s);cam.fov=Math.min(vfov(s.f,w/h),w<h?88:170);cam.position.fromArray(s.pos);cam.up.set(0,1,0);cam.lookAt(s.pos[0]+d[0],s.pos[1]+d[1],s.pos[2]+d[2]);if(s.shift)cam.setViewOffset(w,h,0,-s.shift*h,w,h);else cam.clearViewOffset();}else{cam.fov=w<h?2*Math.atan(Math.tan(18*PI/180)/(w/h))*180/PI:45;cam.clearViewOffset();}cam.updateProjectionMatrix();}
 function vis(){gCeil.visible=mode==='shot'&&$('ceil').checked;gFurn.visible=$('furn').checked;dirty=true;}
 const fmt=(n,d=2)=>n.toFixed(d).replace('.',',');
 function syncUI(){$('pad').classList.toggle('show',mode==='shot'&&COARSE);const box=$('camBox');box.style.opacity=mode==='shot'?1:0.45;box.querySelectorAll('input,select,button').forEach(el=>{if(el.id!=='asp'&&el.id!=='grid')el.disabled=mode!=='shot';});document.querySelectorAll('#shots .btn').forEach(b=>b.classList.toggle('on',b.dataset.id===cur));$('vAll').classList.toggle('on',mode==='orbit'&&!topView);$('vTop').classList.toggle('on',mode==='orbit'&&topView);if(mode==='shot'){const s=st[cur];$('fl').value=s.f;$('flO').textContent=Math.round(s.f)+' mm';$('ht').value=s.pos[1];$('htO').textContent=fmt(s.pos[1])+' m';$('sh').value=s.shift;$('shO').textContent=Math.round(s.shift*100)+'%';$('hudA').textContent=SHOTS.find(x=>x.id===cur).label+' · '+Math.round(s.f)+' mm';$('hudB').textContent=`Máy ở x ${fmt(s.pos[0])} · z ${fmt(s.pos[2])} · cao ${fmt(s.pos[1])} m`;}else{$('hudA').textContent=topView?'Mặt bằng':'Tổng thể 3D';$('hudB').textContent='Kéo để xoay · chuột phải để dời · cuộn để thu phóng';}}
 let topView=false;
 function setShot(id){mode='shot';cur=id;controls.enabled=false;vis();syncUI();applyCam(cw,ch);dirty=true;}
-function setOrbit(top){mode='orbit';cur=null;topView=top;controls.enabled=true;if(top){camera.position.set(3.5,13.5,4.01);controls.target.set(3.5,0,4);}else{camera.position.set(-3.8,9.2,12.6);controls.target.set(3.5,0.6,4);}vis();applyCam(cw,ch);controls.update();syncUI();dirty=true;}
+function setOrbit(top){mode='orbit';cur=null;topView=top;controls.enabled=true;if(top){camera.position.set(3.5,13.5,4.01);controls.target.set(3.5,0,4);}else{camera.position.set(-3.8,9.2,12.6);controls.target.set(3.5,0.6,4);}if(cw<ch){const d=camera.position.clone().sub(controls.target).multiplyScalar(1.35);camera.position.copy(controls.target).add(d);}vis();applyCam(cw,ch);controls.update();syncUI();dirty=true;}
 
 /* ---------- khung hình ---------- */
 const ASP={'3:2':1.5,'16:9':16/9,'4:3':4/3,'4:5':0.8,'1:1':1};
@@ -2602,8 +2622,31 @@ on('zip','click',async()=>{const b=$('zip');b.disabled=true;b.textContent='Đang
 
 /* ---------- vòng lặp ---------- */
 const clock=new THREE.Clock();
-function tick(){requestAnimationFrame(tick);const dt=Math.min(clock.getDelta(),0.05);if(mode==='shot'&&keys.size){const s=st[cur],k=c=>keys.has(c)?1:0,fw=k('KeyW')+k('ArrowUp')-k('KeyS')-k('ArrowDown'),sd=k('KeyD')+k('ArrowRight')-k('KeyA')-k('ArrowLeft'),up=k('KeyE')-k('KeyQ'),sp=1.3*dt,sy=Math.sin(s.yaw),cy=Math.cos(s.yaw);s.pos[0]+=(sy*fw-cy*sd)*sp;s.pos[2]+=(cy*fw+sy*sd)*sp;s.pos[1]=Math.max(0.3,Math.min(2.7,s.pos[1]+up*sp*0.6));applyCam(cw,ch);syncUI();dirty=true;}if(mode==='orbit'&&controls.update())dirty=true;if(dirty){renderer.render(scene,camera);dirty=false;}}
-setSun();layout();setOrbit(false);$('load').remove();tick();
+function tick(){requestAnimationFrame(tick);const dt=Math.min(clock.getDelta(),0.05);if(mode==='shot'&&keys.size){const s=st[cur],k=c=>keys.has(c)?1:0,fw=k('KeyW')+k('ArrowUp')-k('KeyS')-k('ArrowDown'),sd=k('KeyD')+k('ArrowRight')-k('KeyA')-k('ArrowLeft'),up=k('KeyE')-k('KeyQ'),sp=1.3*dt,sy=Math.sin(s.yaw),cy=Math.cos(s.yaw);s.pos[0]+=(sy*fw-cy*sd)*sp;s.pos[2]+=(cy*fw+sy*sd)*sp;s.pos[1]=Math.max(0.3,Math.min(2.7,s.pos[1]+up*sp*0.6));applyCam(cw,ch);syncUI();dirty=true;}if(mode==='orbit'&&controls.update())dirty=true;if(dirty){renderer.render(scene,camera);dirty=false;labels();}}
+
+/* ===== điều khiển đơn giản ===== */
+const VIEWS=[["all", "Tổng thể 3D"], ["top", "Mặt bằng"], ["khach_sofa", "Phòng khách"], ["bep_banan", "Bếp & bàn ăn"], ["pn1_giuong", "Phòng ngủ 1"], ["pn2_giuong", "Phòng ngủ 2"], ["wc", "Phòng tắm"], ["ban_cong", "Lô gia"]], ROOMS=[["Phòng khách", "9,2", 5.4, 2.8, "khach_sofa"], ["Bếp + ăn", "9,8", 5.3, 6.1, "bep_banan"], ["Phòng ngủ 1", "11,8", 2.0, 1.8, "pn1_giuong"], ["Phòng ngủ 2", "11,6", 1.9, 6.3, "pn2_giuong"], ["WC", "3,8", 1.2, 4.45, "wc"], ["Lô gia", "2,3", 5.4, 0.6, "ban_cong"]], REG="Căn 2PN / 2PN+";
+const fr=$('frame');const LB=document.createElement('div');LB.id='sLabels';fr.appendChild(LB);
+const lab=ROOMS.map(r=>{const b=document.createElement('button');b.type='button';b.className='rl';b.innerHTML=r[0]+'<small>'+r[1]+' m²</small>';b.onclick=()=>{stopAuto();go(VIEWS.findIndex(v=>v[0]===r[4]));};LB.appendChild(b);return {el:b,p:new THREE.Vector3(r[2],1.0,r[3])};});
+const _v=new THREE.Vector3();
+function labels(){const on=mode==='orbit';LB.style.display=on?'':'none';if(!on)return;for(const l of lab){_v.copy(l.p).project(camera);const vis=_v.z<1&&Math.abs(_v.x)<1.05&&Math.abs(_v.y)<1.05;l.el.style.display=vis?'':'none';if(vis){l.el.style.left=((_v.x+1)/2*cw)+'px';l.el.style.top=((1-_v.y)/2*ch)+'px';}}}
+let vi=0,autoT=null,night=false;
+const chipEls=[...document.querySelectorAll('.schip')];
+function apply(){const id=VIEWS[vi][0];if(id==='all')setOrbit(false);else if(id==='top')setOrbit(true);else setShot(id);controls.autoRotate=(id==='all'&&!autoT);$('sCur').textContent=VIEWS[vi][1];chipEls.forEach((c,i)=>c.classList.toggle('on',i===vi));dirty=true;}
+function go(i,instant){vi=(i+VIEWS.length)%VIEWS.length;if(instant){apply();return;}const f=$('sFade');f.classList.add('on');setTimeout(()=>{apply();requestAnimationFrame(()=>requestAnimationFrame(()=>f.classList.remove('on')));},230);}
+function stopAuto(){if(autoT){clearInterval(autoT);autoT=null;$('sAuto').textContent='▶ Tham quan';$('sAuto').classList.remove('on');}}
+chipEls.forEach(c=>c.onclick=()=>{stopAuto();go(+c.dataset.v);});
+$('sPrev').onclick=()=>{stopAuto();go(vi-1);};$('sNext').onclick=()=>{stopAuto();go(vi+1);};
+$('sAuto').onclick=()=>{if(autoT){stopAuto();return;}$('sAuto').textContent='❚❚ Dừng';$('sAuto').classList.add('on');go(vi<2?2:vi+1);autoT=setInterval(()=>go(vi+1>=VIEWS.length?2:vi+1),4200);};
+cv.addEventListener('pointerdown',()=>{stopAuto();$('sHint').classList.add('off');});
+controls.autoRotateSpeed=0.9;controls.addEventListener('start',()=>{controls.autoRotate=false;$('sHint').classList.add('off');});
+setTimeout(()=>$('sHint').classList.add('off'),6000);
+$('sInfoBtn').onclick=()=>{$('sHint').classList.add('off');const o=$('sInfo').classList.toggle('on');$('sInfoBtn').classList.toggle('on',o);};
+$('sFurn').onclick=()=>{$('furn').checked=!$('furn').checked;$('sFurn').classList.toggle('on',$('furn').checked);vis();};
+$('sNight').onclick=()=>{night=!night;$('sNight').classList.toggle('on',night);lamps.forEach(l=>l.intensity=night?38:20);sun.intensity=night?0.12:2.6;scene.background.set(night?0x18202b:0xdfe7ed);renderer.toneMappingExposure=night?0.95:1;dirty=true;};
+$('sReg').onclick=()=>{try{parent.postMessage({type:'reg3d',apt:REG},'*');}catch(e){}};
+if(window.top===window)$('sReg').style.display='none';
+setSun();$('asp').value='fill';layout();go(0,true);$('load').remove();tick();
 }
 <\/script>
 <script>if(window.top!==window){var b=document.getElementById('back');if(b)b.style.display='none'}<\/script>
@@ -2614,7 +2657,7 @@ setSun();layout();setOrbit(false);$('load').remove();tick();
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Căn hộ B 3D</title>
+<title>Căn hộ 1 phòng ngủ + · B – 3D</title>
 <meta name="claude:search" content="Mô hình 3D tương tác của căn hộ 1 phòng ngủ cộng một phòng linh hoạt, 41 m², dựng theo mặt bằng 5500 × 8000 mm, có đầy đủ nội thất. Người dùng chọn các góc máy đặt sẵn ở tầm mắt, chỉnh tiêu cự, chiều cao và dịch ống kính để giữ đường đứng thẳng, rồi chụp ảnh PNG hoặc tải gói GLB, OBJ và script camera Blender để render. Giao diện như một tờ bản vẽ kiến trúc với khung nhìn 3D lớn và dải điều khiển bên cạnh.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;700&display=swap" rel="stylesheet">
@@ -2675,6 +2718,56 @@ select{font:inherit;font-size:16px;padding:8px;border:1px solid var(--line);bord
 #pad button.sm{font-size:12px}
 #pad button:active{background:rgba(168,109,53,.92)}
 @media(max-width:760px){html,body{height:auto;overflow:auto}#app{grid-template-columns:1fr;height:auto}#stage{order:1;height:58svh;min-height:300px}#panel{order:2;border-right:0;overflow:visible;padding:16px}#hud span:last-child{display:none}}
+
+/* ===== giao diện đơn giản cho khách ===== */
+html,body{height:100%!important;overflow:hidden!important}
+#app{display:block!important;height:100%!important}
+#panel,#hud,#pad,#back{display:none!important}
+#stage{position:fixed!important;inset:0!important;height:auto!important;min-height:0!important;background:linear-gradient(180deg,#e9eff4,#dfe7ed)!important}
+#frame{box-shadow:none!important}
+#sTop{position:absolute;left:12px;right:12px;top:12px;z-index:6;display:flex;gap:8px;align-items:flex-start;pointer-events:none}
+#sTop .ttl{background:rgba(255,255,255,.95);border-radius:14px;padding:9px 14px;box-shadow:0 4px 18px rgba(0,0,0,.12);pointer-events:auto;min-width:0}
+#sTop .ttl b{display:block;font-size:15px;line-height:1.25;color:#0A4D8C}
+#sTop .ttl span{display:block;font-size:12px;color:#5b6670}
+.sbtn{pointer-events:auto;border:0;cursor:pointer;height:38px;padding:0 13px;border-radius:999px;background:rgba(255,255,255,.95);color:#0A4D8C;font:600 13px/1 inherit;box-shadow:0 4px 18px rgba(0,0,0,.12);display:inline-flex;align-items:center;gap:6px;white-space:nowrap}
+.sbtn.on{background:#0A4D8C;color:#fff}
+#sTop .sp{flex:1}
+#sLabels{position:absolute;inset:0;pointer-events:none;z-index:3;overflow:hidden}
+.rl{position:absolute;transform:translate(-50%,-50%);pointer-events:auto;cursor:pointer;border:0;background:rgba(255,255,255,.95);color:#0b1b2b;font:600 12px/1.2 inherit;padding:5px 10px;border-radius:999px;box-shadow:0 3px 12px rgba(0,0,0,.18);white-space:nowrap;text-align:center;transition:transform .15s}
+.rl small{display:block;font-weight:500;font-size:10.5px;color:#0A4D8C}
+.rl:hover{transform:translate(-50%,-50%) scale(1.06)}
+#sFade{position:absolute;inset:0;z-index:4;background:#dfe7ed;opacity:0;pointer-events:none;transition:opacity .22s}
+#sFade.on{opacity:1}
+#sHint{position:absolute;left:50%;top:76px;transform:translateX(-50%);z-index:5;background:rgba(11,27,43,.72);color:#fff;font-size:12.5px;padding:7px 14px;border-radius:999px;white-space:nowrap;transition:opacity .6s;pointer-events:none}
+#sHint.off{opacity:0}
+#sBar{position:absolute;left:50%;transform:translateX(-50%);bottom:max(12px,env(safe-area-inset-bottom));z-index:6;width:min(920px,calc(100% - 20px));background:rgba(255,255,255,.97);border-radius:20px;box-shadow:0 10px 40px rgba(0,0,0,.18);padding:10px}
+.snav{display:flex;align-items:center;gap:8px;margin-bottom:8px}
+.snav .arr{width:40px;height:40px;border-radius:12px;border:0;background:#eef5fc;color:#0A4D8C;font-size:22px;line-height:1;cursor:pointer;flex:none}
+.snav #sCur{flex:1;text-align:center;font-weight:700;font-size:15px;color:#0b1b2b}
+.schips{display:grid;grid-template-columns:repeat(8,1fr);gap:6px}
+.schip{border:1px solid #e2e8f0;background:#fff;color:#334155;height:40px;border-radius:12px;font:600 12.5px/1.15 inherit;cursor:pointer;padding:0 6px}
+.schip.on{background:#0A4D8C;border-color:#0A4D8C;color:#fff}
+#sInfo{position:absolute;right:12px;top:64px;z-index:7;width:310px;max-height:calc(100% - 230px);overflow:auto;background:#fff;border-radius:18px;box-shadow:0 10px 40px rgba(0,0,0,.18);padding:16px 16px 14px;display:none}
+#sInfo.on{display:block}
+#sInfo h3{font-size:16px;color:#0A4D8C;margin:0 0 2px}
+#sInfo .s{font-size:12.5px;color:#5b6670;margin:0 0 10px}
+#sInfo table{width:100%;border-collapse:collapse;font-size:13px}
+#sInfo td{padding:6px 0;border-bottom:1px dashed #e2e8f0}
+#sInfo td:last-child{text-align:right;font-weight:600}
+#sInfo ul{margin:10px 0 0;padding-left:18px;font-size:13px;color:#334155}
+#sInfo li{margin:3px 0}
+#sInfo .tg{display:flex;gap:6px;margin-top:12px}
+#sInfo .tg .sbtn{box-shadow:none;border:1px solid #e2e8f0;flex:1;justify-content:center}
+#sInfo .note2{font-size:11px;color:#8a95a0;margin:10px 0 0}
+#sReg{width:100%;margin-top:12px;height:44px;border:0;border-radius:12px;background:#0A4D8C;color:#fff;font:700 14px/1 inherit;cursor:pointer}
+@media(max-width:760px){
+ .schips{grid-template-columns:repeat(4,1fr)}
+ .schip{height:38px;font-size:12px}
+ #sInfo{left:10px;right:10px;width:auto;top:70px;max-height:calc(100% - 250px)}
+ #sTop .ttl b{font-size:14px}
+ #sHint{top:auto;bottom:172px;font-size:12px;white-space:normal;text-align:center;width:max-content;max-width:calc(100% - 32px);line-height:1.4;border-radius:14px}
+ .rl{font-size:11px;padding:4px 8px}
+}
 </style>
 <div id="app">
 <aside id="panel">
@@ -2722,6 +2815,21 @@ select{font:inherit;font-size:16px;padding:8px;border:1px solid var(--line);bord
   <div id="hud"><span id="hudA">Tổng thể 3D</span><span id="hudB"></span></div>
   <div id="load">Đang tải thư viện 3D…</div>
   <div id="toast"></div>
+  <div id="sTop"><div class="ttl"><b>Căn hộ 1 phòng ngủ + · B</b><span>41 m² · 1 phòng ngủ + phòng đa năng · 1 WC · lô gia</span></div><span class="sp"></span><button type="button" class="sbtn" id="sInfoBtn">ⓘ Thông tin</button></div>
+  <div id="sFade"></div>
+  <div id="sHint">Kéo để xoay · cuộn hoặc chụm 2 ngón để phóng to · chạm tên phòng để vào xem</div>
+  <aside id="sInfo">
+    <h3>Căn hộ 1 phòng ngủ + · B</h3><p class="s">41 m² · 1 phòng ngủ + phòng đa năng · 1 WC · lô gia</p>
+    <table><tr><td>Phòng khách</td><td>≈ 6 m²</td></tr><tr><td>Bếp + ăn</td><td>≈ 10 m²</td></tr><tr><td>Phòng ngủ</td><td>9,4 m²</td></tr><tr><td>Phòng đa năng</td><td>6,2 m²</td></tr><tr><td>WC</td><td>3,2 m²</td></tr><tr><td>Lô gia</td><td>1,9 m²</td></tr></table>
+    <ul><li>Phòng đa năng: làm việc hoặc ngủ khách</li><li>Khách, bàn ăn và bếp chữ L liên thông</li><li>Phòng ngủ có cửa sổ và tủ áo</li><li>Lô gia riêng đặt cục nóng điều hoà</li></ul>
+    <div class="tg"><button type="button" class="sbtn on" id="sFurn">🛋 Nội thất</button><button type="button" class="sbtn" id="sNight">🌙 Buổi tối</button></div>
+    <button type="button" id="sReg">Đăng ký tư vấn căn này</button>
+    <p class="note2">Diện tích căn theo hồ sơ thiết kế cơ sở. Diện tích từng phòng là ước tính theo mô hình, nội thất mang tính minh hoạ.</p>
+  </aside>
+  <div id="sBar">
+    <div class="snav"><button type="button" class="arr" id="sPrev" aria-label="Phòng trước">‹</button><span id="sCur">Tổng thể 3D</span><button type="button" class="arr" id="sNext" aria-label="Phòng sau">›</button><button type="button" class="sbtn" id="sAuto">▶ Tham quan</button></div>
+    <div class="schips"><button type="button" class="schip" data-v="0">Tổng thể 3D</button><button type="button" class="schip" data-v="1">Mặt bằng</button><button type="button" class="schip" data-v="2">Phòng khách</button><button type="button" class="schip" data-v="3">Bếp & bàn ăn</button><button type="button" class="schip" data-v="4">Phòng ngủ</button><button type="button" class="schip" data-v="5">Phòng đa năng</button><button type="button" class="schip" data-v="6">Phòng tắm</button><button type="button" class="schip" data-v="7">Lô gia</button></div>
+  </div>
 </main>
 </div>
 
@@ -2937,13 +3045,13 @@ let mode='orbit',cur=null,dirty=true,cw=600,ch=400;
 const vfov=(f,a)=>2*Math.atan(18/a/f)*180/PI;
 const lock=()=>$('lock').checked;
 function dirOf(s,usePitch=!lock()){const p=usePitch?s.pitch:0;return[Math.sin(s.yaw)*Math.cos(p),Math.sin(p),Math.cos(s.yaw)*Math.cos(p)];}
-function applyCam(w,h,cam=camera){cam.aspect=w/h;if(mode==='shot'){const s=st[cur],d=dirOf(s);cam.fov=vfov(s.f,w/h);cam.position.fromArray(s.pos);cam.up.set(0,1,0);cam.lookAt(s.pos[0]+d[0],s.pos[1]+d[1],s.pos[2]+d[2]);if(s.shift)cam.setViewOffset(w,h,0,-s.shift*h,w,h);else cam.clearViewOffset();}else{cam.fov=45;cam.clearViewOffset();}cam.updateProjectionMatrix();}
+function applyCam(w,h,cam=camera){cam.aspect=w/h;if(mode==='shot'){const s=st[cur],d=dirOf(s);cam.fov=Math.min(vfov(s.f,w/h),w<h?88:170);cam.position.fromArray(s.pos);cam.up.set(0,1,0);cam.lookAt(s.pos[0]+d[0],s.pos[1]+d[1],s.pos[2]+d[2]);if(s.shift)cam.setViewOffset(w,h,0,-s.shift*h,w,h);else cam.clearViewOffset();}else{cam.fov=w<h?2*Math.atan(Math.tan(18*PI/180)/(w/h))*180/PI:45;cam.clearViewOffset();}cam.updateProjectionMatrix();}
 function vis(){gCeil.visible=mode==='shot'&&$('ceil').checked;gFurn.visible=$('furn').checked;dirty=true;}
 const fmt=(n,d=2)=>n.toFixed(d).replace('.',',');
 function syncUI(){$('pad').classList.toggle('show',mode==='shot'&&COARSE);const box=$('camBox');box.style.opacity=mode==='shot'?1:0.45;box.querySelectorAll('input,select,button').forEach(el=>{if(el.id!=='asp'&&el.id!=='grid')el.disabled=mode!=='shot';});document.querySelectorAll('#shots .btn').forEach(b=>b.classList.toggle('on',b.dataset.id===cur));$('vAll').classList.toggle('on',mode==='orbit'&&!topView);$('vTop').classList.toggle('on',mode==='orbit'&&topView);if(mode==='shot'){const s=st[cur];$('fl').value=s.f;$('flO').textContent=Math.round(s.f)+' mm';$('ht').value=s.pos[1];$('htO').textContent=fmt(s.pos[1])+' m';$('sh').value=s.shift;$('shO').textContent=Math.round(s.shift*100)+'%';$('hudA').textContent=SHOTS.find(x=>x.id===cur).label+' · '+Math.round(s.f)+' mm';$('hudB').textContent=`Máy ở x ${fmt(s.pos[0])} · z ${fmt(s.pos[2])} · cao ${fmt(s.pos[1])} m`;}else{$('hudA').textContent=topView?'Mặt bằng':'Tổng thể 3D';$('hudB').textContent='Kéo để xoay · chuột phải để dời · cuộn để thu phóng';}}
 let topView=false;
 function setShot(id){mode='shot';cur=id;controls.enabled=false;vis();syncUI();applyCam(cw,ch);dirty=true;}
-function setOrbit(top){mode='orbit';cur=null;topView=top;controls.enabled=true;if(top){camera.position.set(2.75,13.5,4.01);controls.target.set(2.75,0,4);}else{camera.position.set(-4.2,9.2,12.2);controls.target.set(2.75,0.6,4);}vis();applyCam(cw,ch);controls.update();syncUI();dirty=true;}
+function setOrbit(top){mode='orbit';cur=null;topView=top;controls.enabled=true;if(top){camera.position.set(2.75,13.5,4.01);controls.target.set(2.75,0,4);}else{camera.position.set(-4.2,9.2,12.2);controls.target.set(2.75,0.6,4);}if(cw<ch){const d=camera.position.clone().sub(controls.target).multiplyScalar(1.35);camera.position.copy(controls.target).add(d);}vis();applyCam(cw,ch);controls.update();syncUI();dirty=true;}
 
 /* ---------- khung hình ---------- */
 const ASP={'3:2':1.5,'16:9':16/9,'4:3':4/3,'4:5':0.8,'1:1':1};
@@ -3013,8 +3121,31 @@ on('zip','click',async()=>{const b=$('zip');b.disabled=true;b.textContent='Đang
 
 /* ---------- vòng lặp ---------- */
 const clock=new THREE.Clock();
-function tick(){requestAnimationFrame(tick);const dt=Math.min(clock.getDelta(),0.05);if(mode==='shot'&&keys.size){const s=st[cur],k=c=>keys.has(c)?1:0,fw=k('KeyW')+k('ArrowUp')-k('KeyS')-k('ArrowDown'),sd=k('KeyD')+k('ArrowRight')-k('KeyA')-k('ArrowLeft'),up=k('KeyE')-k('KeyQ'),sp=1.3*dt,sy=Math.sin(s.yaw),cy=Math.cos(s.yaw);s.pos[0]+=(sy*fw-cy*sd)*sp;s.pos[2]+=(cy*fw+sy*sd)*sp;s.pos[1]=Math.max(0.3,Math.min(2.7,s.pos[1]+up*sp*0.6));applyCam(cw,ch);syncUI();dirty=true;}if(mode==='orbit'&&controls.update())dirty=true;if(dirty){renderer.render(scene,camera);dirty=false;}}
-setSun();layout();setOrbit(false);$('load').remove();tick();
+function tick(){requestAnimationFrame(tick);const dt=Math.min(clock.getDelta(),0.05);if(mode==='shot'&&keys.size){const s=st[cur],k=c=>keys.has(c)?1:0,fw=k('KeyW')+k('ArrowUp')-k('KeyS')-k('ArrowDown'),sd=k('KeyD')+k('ArrowRight')-k('KeyA')-k('ArrowLeft'),up=k('KeyE')-k('KeyQ'),sp=1.3*dt,sy=Math.sin(s.yaw),cy=Math.cos(s.yaw);s.pos[0]+=(sy*fw-cy*sd)*sp;s.pos[2]+=(cy*fw+sy*sd)*sp;s.pos[1]=Math.max(0.3,Math.min(2.7,s.pos[1]+up*sp*0.6));applyCam(cw,ch);syncUI();dirty=true;}if(mode==='orbit'&&controls.update())dirty=true;if(dirty){renderer.render(scene,camera);dirty=false;labels();}}
+
+/* ===== điều khiển đơn giản ===== */
+const VIEWS=[["all", "Tổng thể 3D"], ["top", "Mặt bằng"], ["khach_sofa", "Phòng khách"], ["bep_banan", "Bếp & bàn ăn"], ["pn_giuong", "Phòng ngủ"], ["plus_ban", "Phòng đa năng"], ["wc", "Phòng tắm"], ["ban_cong", "Lô gia"]], ROOMS=[["Phòng khách", "≈ 6", 4.0, 2.3, "khach_sofa"], ["Bếp + ăn", "≈ 10", 4.3, 5.6, "bep_banan"], ["Phòng ngủ", "9,4", 1.5, 2.0, "pn_giuong"], ["Phòng đa năng", "6,2", 1.5, 5.15, "plus_ban"], ["WC", "3,2", 1.4, 7.1, "wc"], ["Lô gia", "1,9", 4.1, 0.6, "ban_cong"]], REG="Căn Studio / 1PN+";
+const fr=$('frame');const LB=document.createElement('div');LB.id='sLabels';fr.appendChild(LB);
+const lab=ROOMS.map(r=>{const b=document.createElement('button');b.type='button';b.className='rl';b.innerHTML=r[0]+'<small>'+r[1]+' m²</small>';b.onclick=()=>{stopAuto();go(VIEWS.findIndex(v=>v[0]===r[4]));};LB.appendChild(b);return {el:b,p:new THREE.Vector3(r[2],1.0,r[3])};});
+const _v=new THREE.Vector3();
+function labels(){const on=mode==='orbit';LB.style.display=on?'':'none';if(!on)return;for(const l of lab){_v.copy(l.p).project(camera);const vis=_v.z<1&&Math.abs(_v.x)<1.05&&Math.abs(_v.y)<1.05;l.el.style.display=vis?'':'none';if(vis){l.el.style.left=((_v.x+1)/2*cw)+'px';l.el.style.top=((1-_v.y)/2*ch)+'px';}}}
+let vi=0,autoT=null,night=false;
+const chipEls=[...document.querySelectorAll('.schip')];
+function apply(){const id=VIEWS[vi][0];if(id==='all')setOrbit(false);else if(id==='top')setOrbit(true);else setShot(id);controls.autoRotate=(id==='all'&&!autoT);$('sCur').textContent=VIEWS[vi][1];chipEls.forEach((c,i)=>c.classList.toggle('on',i===vi));dirty=true;}
+function go(i,instant){vi=(i+VIEWS.length)%VIEWS.length;if(instant){apply();return;}const f=$('sFade');f.classList.add('on');setTimeout(()=>{apply();requestAnimationFrame(()=>requestAnimationFrame(()=>f.classList.remove('on')));},230);}
+function stopAuto(){if(autoT){clearInterval(autoT);autoT=null;$('sAuto').textContent='▶ Tham quan';$('sAuto').classList.remove('on');}}
+chipEls.forEach(c=>c.onclick=()=>{stopAuto();go(+c.dataset.v);});
+$('sPrev').onclick=()=>{stopAuto();go(vi-1);};$('sNext').onclick=()=>{stopAuto();go(vi+1);};
+$('sAuto').onclick=()=>{if(autoT){stopAuto();return;}$('sAuto').textContent='❚❚ Dừng';$('sAuto').classList.add('on');go(vi<2?2:vi+1);autoT=setInterval(()=>go(vi+1>=VIEWS.length?2:vi+1),4200);};
+cv.addEventListener('pointerdown',()=>{stopAuto();$('sHint').classList.add('off');});
+controls.autoRotateSpeed=0.9;controls.addEventListener('start',()=>{controls.autoRotate=false;$('sHint').classList.add('off');});
+setTimeout(()=>$('sHint').classList.add('off'),6000);
+$('sInfoBtn').onclick=()=>{$('sHint').classList.add('off');const o=$('sInfo').classList.toggle('on');$('sInfoBtn').classList.toggle('on',o);};
+$('sFurn').onclick=()=>{$('furn').checked=!$('furn').checked;$('sFurn').classList.toggle('on',$('furn').checked);vis();};
+$('sNight').onclick=()=>{night=!night;$('sNight').classList.toggle('on',night);lamps.forEach(l=>l.intensity=night?38:20);sun.intensity=night?0.12:2.6;scene.background.set(night?0x18202b:0xdfe7ed);renderer.toneMappingExposure=night?0.95:1;dirty=true;};
+$('sReg').onclick=()=>{try{parent.postMessage({type:'reg3d',apt:REG},'*');}catch(e){}};
+if(window.top===window)$('sReg').style.display='none';
+setSun();$('asp').value='fill';layout();go(0,true);$('load').remove();tick();
 }
 <\/script>
 <script>if(window.top!==window){var b=document.getElementById('back');if(b)b.style.display='none'}<\/script>
